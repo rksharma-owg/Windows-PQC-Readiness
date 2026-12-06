@@ -71,13 +71,21 @@ jobs:
             docker.io/dockurr/windows@sha256:59f8bed19cfd49cf1701debe34f9df6311e61a4e2ae68aa9f41206e2184e31cc
           # Acknowledge the first DVD boot via the VM's private QEMU monitor.
           sudo python3 .github/legacy-vm/boot-media.py "$stage/storage"
+          restarts=0
           for ((elapsed=0; elapsed<32*60; elapsed+=10)); do
             if grep -aqE 'PQC_GUEST_(PASS|FAIL)' "$stage/storage/pqc-results.log"; then
               tail -80 "$stage/storage/pqc-results.log"
               grep -aq 'PQC_GUEST_PASS' "$stage/storage/pqc-results.log"
               exit
             fi
-            if [[ "$(docker inspect -f '{{.State.Running}}' pqc-vm)" != true ]]; then exit 1; fi
+            if [[ "$(docker inspect -f '{{.State.Running}}' pqc-vm)" != true ]]; then
+              docker inspect -f '{{json .State}}' pqc-vm
+              exit_code=$(docker inspect -f '{{.State.ExitCode}}' pqc-vm)
+              if [[ "$exit_code" != 0 || "$restarts" -ge 2 ]]; then exit 1; fi
+              # If unattended setup powered off the guest, continue from its existing disk.
+              docker start pqc-vm
+              restarts=$((restarts + 1))
+            fi
             sleep 10
           done
           echo 'Timed out waiting for guest validation.'
