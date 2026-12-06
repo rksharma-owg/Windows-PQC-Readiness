@@ -1,0 +1,81 @@
+name: Legacy Windows evaluation VMs
+on:
+  push:
+    branches: [chore/validate-legacy-windows]
+permissions:
+  contents: read
+jobs:
+  legacy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: '2016'
+            edition: datacenter
+            build: '14393'
+            installation: Server
+          - version: '2019'
+            edition: datacenter
+            build: '17763'
+            installation: Server
+          - version: '2016'
+            edition: datacentercore
+            build: '14393'
+            installation: Server Core
+          - version: '2019'
+            edition: datacentercore
+            build: '17763'
+            installation: Server Core
+    name: Server ${{ matrix.version }} / ${{ matrix.installation }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Prepare guest test bundle
+        shell: pwsh
+        env:
+          EXPECTED_BUILD: ${{ matrix.build }}
+          EXPECTED_INSTALLATION: ${{ matrix.installation }}
+        run: |
+          $stage = Join-Path $env:RUNNER_TEMP 'pqc-guest'
+          $oem = Join-Path $stage 'oem'
+          $source = Join-Path $oem 'source'
+          $testModules = Join-Path $oem 'test-modules'
+          New-Item -ItemType Directory -Force -Path $source,$testModules,(Join-Path $stage 'storage') | Out-Null
+          if ((git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw 'Unexpected checkout.' }
+          git archive --format=zip -o (Join-Path $stage 'source.zip') HEAD
+          if ($LASTEXITCODE) { throw 'Source archive failed.' }
+          Expand-Archive -LiteralPath (Join-Path $stage 'source.zip') -DestinationPath $source
+          Copy-Item .github/legacy-vm/* $oem
+          @{ Build=$env:EXPECTED_BUILD; Installation=$env:EXPECTED_INSTALLATION; Commit=$env:GITHUB_SHA } |
+            ConvertTo-Json | Set-Content (Join-Path $oem 'guest.json') -Encoding ASCII
+          Save-Module Pester -RequiredVersion 5.7.1 -Path $testModules -Force
+          Save-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Path $testModules -Force
+      - name: Boot Windows and collect serial test output
+        shell: bash
+        env:
+          VERSION: ${{ matrix.version }}
+          EDITION: ${{ matrix.edition }}
+        run: |
+          if ! test -c /dev/kvm; then echo 'Runner has no KVM device'; exit 1; fi
+          stage="$RUNNER_TEMP/pqc-guest"
+          df -h "$stage"
+          docker run -d --name pqc-vm --device /dev/kvm             -e "VERSION=$VERSION" -e "EDITION=$EDITION" -e VERIFY=Y             -e NETWORK=N -e RAM_SIZE=5G -e CPU_CORES=3 -e DISK_SIZE=28G             -e SERIAL=file:/storage/pqc-results.log             -v "$stage/oem:/oem:ro" -v "$stage/storage:/storage"             docker.io/dockurr/windows@sha256:59f8bed19cfd49cf1701debe34f9df6311e61a4e2ae68aa9f41206e2184e31cc
+          for ((elapsed=0; elapsed<32*60; elapsed+=10)); do
+            if grep -aqE 'PQC_GUEST_(PASS|FAIL)' "$stage/storage/pqc-results.log" 2>/dev/null; then
+              cat "$stage/storage/pqc-results.log"
+              grep -aq 'PQC_GUEST_PASS' "$stage/storage/pqc-results.log"
+              exit
+            fi
+            if [[ "$(docker inspect -f '{{.State.Running}}' pqc-vm)" != true ]]; then exit 1; fi
+            sleep 10
+          done
+          echo 'Timed out waiting for guest validation.'
+          exit 1
+      - name: Record VM setup and serial status
+        if: always()
+        run: |
+          docker logs --tail 80 pqc-vm || true
+          cat "$RUNNER_TEMP/pqc-guest/storage/pqc-results.log" || true
