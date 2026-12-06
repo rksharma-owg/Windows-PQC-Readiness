@@ -1,3 +1,26 @@
+function Get-PqcRsaPublicKeySize {
+    param([System.Security.Cryptography.X509Certificates.X509Certificate2]$Certificate)
+    if (-not ('System.Formats.Asn1.AsnReader' -as [type])) {
+        $publicKey = $Certificate.PublicKey.Key
+        try { return $publicKey.KeySize } finally { if ($publicKey) { $publicKey.Dispose() } }
+    }
+    # Parse only the public PKCS#1 metadata. No native key import is required.
+    $data = [ReadOnlyMemory[byte]]::new($Certificate.GetPublicKey())
+    $reader = [System.Formats.Asn1.AsnReader]::new($data,[System.Formats.Asn1.AsnEncodingRules]::DER)
+    $sequence = $reader.ReadSequence()
+    $modulus = $sequence.ReadIntegerBytes().ToArray()
+    if ($sequence.ReadInteger() -le 0 -or ($modulus[0] -band 0x80)) { throw 'Invalid RSA public key.' }
+    $sequence.ThrowIfNotEmpty()
+    $reader.ThrowIfNotEmpty()
+    $start = 0
+    while ($start -lt $modulus.Length -and $modulus[$start] -eq 0) { $start++ }
+    if ($start -eq $modulus.Length) { throw 'Invalid zero RSA modulus.' }
+    $bits = ($modulus.Length - $start - 1) * 8
+    $first = [int]$modulus[$start]
+    while ($first -gt 0) { $bits++; $first = $first -shr 1 }
+    $bits
+}
+
 function ConvertTo-PqcCertificateEvidence {
     param([System.Security.Cryptography.X509Certificates.X509Certificate2]$Certificate,[object[]]$Catalog,[string]$Store)
     $keyOid = $Certificate.GetKeyAlgorithm()
@@ -8,7 +31,7 @@ function ConvertTo-PqcCertificateEvidence {
     $publicKey = $null
     try {
         switch ($key.Name) {
-            'RSA' { $publicKey = $Certificate.PublicKey.Key }
+            'RSA' { $bits = Get-PqcRsaPublicKeySize -Certificate $Certificate }
             'ECC' { $publicKey = [System.Security.Cryptography.X509Certificates.ECDsaCertificateExtensions]::GetECDsaPublicKey($Certificate) }
             'DSA' { $publicKey = $Certificate.PublicKey.Key }
         }

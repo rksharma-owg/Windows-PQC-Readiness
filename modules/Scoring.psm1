@@ -31,8 +31,8 @@ function Get-PqcScore {
             }
             [pscustomobject]@{
                 Category = $category.Name
-                Coverage = if ($categoryEligible) { [math]::Round(100 * $categoryKnown / $categoryEligible,1) }
-                Score = if ($categoryKnown) { [math]::Round(100 * $categoryPoints / $categoryKnown,1) }
+                Coverage = $(if ($categoryEligible) { [math]::Round(100 * $categoryKnown / $categoryEligible,1) })
+                Score = $(if ($categoryKnown) { [math]::Round(100 * $categoryPoints / $categoryKnown,1) })
             }
         }
     )
