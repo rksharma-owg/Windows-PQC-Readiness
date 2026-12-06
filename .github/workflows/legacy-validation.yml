@@ -64,7 +64,7 @@ jobs:
           df -h "$stage"
           docker run -d --name pqc-vm --device /dev/kvm             -e "VERSION=$VERSION" -e "EDITION=$EDITION" -e VERIFY=Y             -e NETWORK=N -e RAM_SIZE=5G -e CPU_CORES=3 -e DISK_SIZE=40G             -e SERIAL=file:/storage/pqc-results.log             -v "$stage/oem:/oem:ro" -v "$stage/storage:/storage"             docker.io/dockurr/windows@sha256:59f8bed19cfd49cf1701debe34f9df6311e61a4e2ae68aa9f41206e2184e31cc
           # Acknowledge the first DVD boot via the VM's private QEMU monitor.
-          python3 .github/legacy-vm/boot-media.py "$stage/storage"
+          sudo python3 .github/legacy-vm/boot-media.py "$stage/storage"
           for ((elapsed=0; elapsed<32*60; elapsed+=10)); do
             if grep -aqE 'PQC_GUEST_(PASS|FAIL)' "$stage/storage/pqc-results.log"; then
               tail -80 "$stage/storage/pqc-results.log"
