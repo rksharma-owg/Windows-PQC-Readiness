@@ -36,5 +36,35 @@
       "Prerequisite": "Insider build 29550 or later per documentation and explicit configuration",
       "Source": "https://learn.microsoft.com/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later"
     }
+  ],
+  "Clients": [
+    {
+      "Release": 10,
+      "Build": 19045
+    },
+    {
+      "Release": 11,
+      "Build": 26100
+    },
+    {
+      "Release": 11,
+      "Build": 26200
+    },
+    {
+      "Release": 11,
+      "Build": 26300
+    },
+    {
+      "Release": 11,
+      "Build": 28000
+    }
+  ],
+  "ClientFeatures": [
+    {
+      "Name": "CNG ML-KEM and ML-DSA APIs",
+      "Status": "Generally available on Windows 11 24H2 and 25H2 with the November 2025 update",
+      "Prerequisite": "Check the installed cumulative update and validate the native provider at runtime",
+      "Source": "https://techcommunity.microsoft.com/blog/microsoft-security-blog/post-quantum-cryptography-apis-now-generally-available-on-microsoft-platforms/4469093"
+    }
   ]
 }
