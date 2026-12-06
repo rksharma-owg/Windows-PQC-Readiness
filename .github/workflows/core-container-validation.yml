@@ -1,0 +1,22 @@
+name: Server Core container smoke test
+on:
+  push:
+    branches: [chore/validate-server-core-container]
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: windows-2022
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify local collection inside Server Core
+        shell: powershell
+        run: |
+          if ((git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw 'Unexpected checkout.' }
+          $source = (Get-Location).Path
+          $image = 'mcr.microsoft.com/windows/servercore@sha256:1684c76f7eb7c8de20262f0779439637d1a8362cb91d3e861437397a4840a97a'
+          docker run --rm --isolation=process --network none --mount "type=bind,source=$source,target=C:\pqc,readonly" $image powershell.exe -NoProfile -File C:\pqc\.github\core-smoke.ps1
+          if ($LASTEXITCODE) { throw "Core container test exited $LASTEXITCODE." }
