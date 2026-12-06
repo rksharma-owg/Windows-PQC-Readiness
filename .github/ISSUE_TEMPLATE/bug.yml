@@ -1,0 +1,16 @@
+name: Bug report
+description: Report a reproducible assessment or reporting problem
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Windows build, PowerShell version and tool version
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction and expected behavior
+      description: Use synthetic inputs and remove all hostnames, certificate details and secrets.
+    validations:
+      required: true

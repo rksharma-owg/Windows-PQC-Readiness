@@ -1,0 +1,3 @@
+# Replace with hosts authorized for existing WinRM access.
+server01.example.test
+server02.example.test

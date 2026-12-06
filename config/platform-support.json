@@ -1,0 +1,40 @@
+{
+  "Servers": [
+    {
+      "Release": 2016,
+      "Build": 14393
+    },
+    {
+      "Release": 2019,
+      "Build": 17763
+    },
+    {
+      "Release": 2022,
+      "Build": 20348
+    },
+    {
+      "Release": 2025,
+      "Build": 26100
+    }
+  ],
+  "Features": [
+    {
+      "Name": "CNG ML-KEM and ML-DSA APIs",
+      "Status": "Generally available for updated Server 2025",
+      "Prerequisite": "November 2025 cumulative update or later",
+      "Source": "https://techcommunity.microsoft.com/blog/microsoft-security-blog/post-quantum-cryptography-apis-now-generally-available-on-microsoft-platforms/4469093"
+    },
+    {
+      "Name": "AD CS ML-DSA",
+      "Status": "Available",
+      "Prerequisite": "Server 2025 with KB5087539 or later and CNG KSP",
+      "Source": "https://learn.microsoft.com/windows-server/identity/ad-cs/post-quantum-cryptography-overview"
+    },
+    {
+      "Name": "Schannel ML-KEM groups",
+      "Status": "Server Insider Preview per supported-groups documentation",
+      "Prerequisite": "Insider build 29550 or later per documentation and explicit configuration",
+      "Source": "https://learn.microsoft.com/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later"
+    }
+  ]
+}

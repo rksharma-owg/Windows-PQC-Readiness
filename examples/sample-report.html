@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Windows PQC readiness assessment</title>
+<style>
+:root{color-scheme:light;font:16px/1.55 system-ui,sans-serif;color:#172639;background:#f1f5f9}
+*{box-sizing:border-box}body{margin:0}header{background:#102c48;color:white;padding:2.4rem max(5vw,1rem)}
+main{max-width:1180px;margin:auto;padding:1rem}section{background:white;border:1px solid #d5dfe9;border-radius:.75rem;margin-bottom:1.4rem;padding:1.3rem}
+h1,h2,h3{line-height:1.15}h1{margin:.2rem 0;font-size:clamp(1.8rem,5vw,3rem)}h2{color:#102c48}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:.75rem}.metric{background:#edf4fb;border-radius:.5rem;padding:.8rem}.metric strong{display:block;font-size:1.4rem}
+table{border-collapse:collapse;width:100%;margin:.7rem 0;table-layout:fixed;overflow-wrap:anywhere}th,td{text-align:left;border-bottom:1px solid #d5dfe9;padding:.55rem;vertical-align:top}
+details{border-top:1px solid #d5dfe9;padding:.75rem 0}summary{cursor:pointer;font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f9;padding:.7rem}
+label{display:inline-block;margin-right:1rem}input,select{font:inherit;padding:.3rem;border:1px solid #607991;border-radius:.2rem}a{color:#115984}
+</style></head><body><header><h1>Windows PQC readiness assessment</h1><p>Cryptographic inventory and migration evidence</p></header><main>
+<p>Generated 2026-12-06T00:00:00Z | Synthetic example. No actual server was assessed.</p>
+<section><h2>server-001</h2><h3>Executive summary</h3><div class="metrics">
+<div class="metric">Readiness score<strong>66.2 / 100</strong></div>
+<div class="metric">Assessment coverage<strong>92.5%</strong></div>
+<div class="metric">Maturity<strong>Level 2 | Migration Required</strong></div>
+<div class="metric">Classical dependency checks<strong>2</strong></div>
+<div class="metric">PQC endpoints validated<strong>0</strong></div>
+</div><h3>Readiness by category</h3><table><thead><tr><th>Category</th><th>Coverage %</th><th>Score</th></tr></thead><tbody>
+<tr><td>Platform</td><td>100</td><td>100</td></tr>
+<tr><td>Inventory</td><td>100</td><td>100</td></tr>
+<tr><td>TLS</td><td>100</td><td>50</td></tr>
+<tr><td>PKI</td><td>100</td><td>50</td></tr>
+<tr><td>Applications</td><td>100</td><td>50</td></tr>
+<tr><td>Agility</td><td>50</td><td>50</td></tr>
+<tr><td>Data</td><td>50</td><td>50</td></tr>
+</tbody></table><h3>Risk distribution</h3><div class="metrics">
+<div class="metric">Critical<strong>0</strong></div>
+<div class="metric">High<strong>0</strong></div>
+<div class="metric">Medium<strong>2</strong></div>
+<div class="metric">Low<strong>2</strong></div>
+<div class="metric">Informational<strong>6</strong></div>
+</div><h3>Prioritized remediation roadmap</h3><ol>
+<li><strong>Classical certificate dependencies</strong> | Identify consumers, test a parallel certificate chain and validate renewal.</li>
+<li><strong>Endpoint TLS handshake</strong> | Test hybrid key exchange from representative clients.</li>
+<li><strong>Schannel overrides</strong> | Review the loaded policy before enabling a hybrid group.</li>
+<li><strong>Application upgrade dependencies</strong> | Confirm vendor support and test application negotiation.</li>
+<li><strong>Centralized policy evidence</strong> | Review this control in its documented scope.</li>
+<li><strong>Migration governance</strong> | Assign owners for migration and rollback.</li>
+<li><strong>SMB encryption evidence</strong> | Review this control in its documented scope.</li>
+</ol><h3>Technical findings and inventories</h3><label>Search <input type="search" class="filter"></label><label>Severity <select class="severity"><option value="">All</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option><option>Informational</option></select></label>
+<details data-severity="Informational"><summary>Platform | Native Windows PQC provider capability | Pass</summary>
+<p><strong>Id</strong> PLATFORM-CNG</p>
+<p><strong>Description</strong> Native Windows PQC provider capability</p>
+<p><strong>Component</strong> Local system</p>
+<p><strong>Algorithm</strong> ML-KEM, ML-DSA</p>
+<p><strong>Configuration</strong> Unknown</p>
+<p><strong>EvidenceLevel</strong> Available</p>
+<p><strong>Confidence</strong> High</p>
+<p><strong>Severity</strong> Informational</p>
+<p><strong>Risk</strong> No quantum-specific conclusion from this check.</p>
+<p><strong>Priority</strong> Review</p>
+<p><strong>Remediation</strong> Review this control in its documented scope.</p>
+<p><strong>Standards</strong> </p>
+<p><strong>References</strong> </p>
+<p><strong>Timestamp</strong> 2026-12-06T00:00:00Z</p>
+<pre>{
+  &quot;Algorithms&quot;: [
+    &quot;ML-KEM&quot;,
+    &quot;ML-DSA&quot;
+  ],
+  &quot;Provider&quot;: &quot;Microsoft Primitive Provider&quot;
+}</pre>
+</details>
+<details data-severity="Informational"><summary>Inventory | Cryptographic evidence inventory | Pass</summary>
+<p><strong>Id</strong> CRYPTO-INVENTORY</p>
+<p><strong>Description</strong> Cryptographic evidence inventory</p>
+<p><strong>Component</strong> Local system</p>
+<p><strong>Algorithm</strong> Unknown</p>
+<p><strong>Configuration</strong> Unknown</p>
+<p><strong>EvidenceLevel</strong> None</p>
+<p><strong>Confidence</strong> Low</p>
+<p><strong>Severity</strong> Informational</p>
+<p><strong>Risk</strong> No quantum-specific conclusion from this check.</p>
+<p><strong>Priority</strong> Review</p>
+<p><strong>Remediation</strong> Review this control in its documented scope.</p>
+<p><strong>Standards</strong> NIST IR 8547, NIST NCCoE, CISA Quantum Readiness</p>
+<p><strong>References</strong> https://csrc.nist.gov/pubs/ir/8547/final, https://pages.nist.gov/nccoe-migration-post-quantum-cryptography/, https://www.cisa.gov/sites/default/files/2023-08/Quantum-Readiness%20-%20Migration%20to%20Post-Quantum%20Cryptography_508c.pdf</p>
+<p><strong>Timestamp</strong> 2026-12-06T00:00:00Z</p>
+<pre>{
+  &quot;Available&quot;: [
+    &quot;ML-KEM&quot;,
+    &quot;ML-DSA&quot;
+  ],
+  &quot;Observed&quot;: [
+    &quot;RSA-2048&quot;,
+    &quot;ECDSA&quot;
+  ],
+  &quot;Configured&quot;: [
+    &quot;AES-256&quot;
+  ]
+}</pre>
+</details>
+<details data-severity="Medium"><summary>PKI | Classical certificate dependencies | Warning</summary>
+<p><strong>Id</strong> CERT-INVENTORY</p>
+<p><strong>Description</strong> Classical certificate dependencies</p>
+<p><strong>Component</strong> Local system</p>
+<p><strong>Algorithm</strong> RSA-2048, ECDSA</p>
+<p><strong>Configuration</strong> Unknown</p>
+<p><strong>EvidenceLevel</strong> Observed</p>
+<p><strong>Confidence</strong> High</p>
+<p><strong>Severity</strong> Medium</p>
+<p><strong>Risk</strong> No quantum-specific conclusion from this check.</p>
+<p><strong>Priority</strong> Review</p>
+<p><strong>Remediation</strong> Identify consumers, test a parallel certificate chain and validate renewal.</p>
+<p><strong>Standards</strong> FIPS 204, FIPS 205, NIST IR 8547, NSA CNSA 2.0</p>
+<p><strong>References</strong> https://csrc.nist.gov/pubs/fips/204/final, https://csrc.nist.gov/pubs/fips/205/final, https://csrc.nist.gov/pubs/ir/8547/final, https://www.nsa.gov/Resources/CNSA-Suite/</p>
+<p><strong>Timestamp</strong> 2026-12-06T00:00:00Z</p>
+<pre>{
+  &quot;KeyBits&quot;: 2048,
+  &quot;Subject&quot;: &quot;CN=service.example.test&quot;,
+  &quot;Store&quot;: &quot;LocalMachine/My&quot;,
+  &quot;PublicKeyOid&quot;: &quot;1.2.840.113549.1.1.1&quot;
+}</pre>
+</details>
+<details data-severity="Medium"><summary>TLS | Endpoint TLS handshake | Warning</summary>
+<p><strong>Id</strong> TLS-ENDPOINT</p>
+<p><strong>Description</strong> Endpoint TLS handshake</p>
+<p><strong>Component</strong> Local system</p>
+<p><strong>Algorithm</strong> X25519</p>
+<p><strong>Configuration</strong> Unknown</p>
+<p><strong>EvidenceLevel</strong> Validated</p>
+<p><strong>Confidence</strong> Low</p>
+<p><strong>Severity</strong> Medium</p>
+<p><strong>Risk</strong> No quantum-specific conclusion from this check.</p>
+<p><strong>Priority</strong> Review</p>
+<p><strong>Remediation</strong> Test hybrid key exchange from representative clients.</p>
+<p><strong>Standards</strong> FIPS 203, NIST IR 8547, RFC 10024</p>
+<p><strong>References</strong> https://csrc.nist.gov/pubs/fips/203/final, https://csrc.nist.gov/pubs/ir/8547/final, https://datatracker.ietf.org/doc/rfc10024/</p>
+<p><strong>Timestamp</strong> 2026-12-06T00:00:00Z</p>
+<pre>{
+  &quot;Cipher&quot;: &quot;TLS_AES_256_GCM_SHA384&quot;,
+  &quot;Protocol&quot;: &quot;TLSv1.3&quot;,
+  &quot;Group&quot;: &quot;X25519&quot;
+}</pre>
+</details>
+<details data-severity="Low"><summary>TLS | Schannel overrides | Warning</summary>
+<p><strong>Id</strong> TLS-POLICY</p>
+<p><strong>Description</strong> Schannel overrides</p>
+<p><strong>Component</strong> Local system</p>
+<p><strong>Algorithm</strong> Unknown</p>
+<p><strong>Configuration</strong> Unknown</p>
+<p><strong>EvidenceLevel</strong> Configured</p>
+<p><strong>Confidence</strong> Low</p>
+<p><strong>Severity</strong> Low</p>
+<p><strong>Risk</strong> No quantum-specific conclusion from this check.</p>
+<p><strong>Priority</strong> Review</p>
+<p><strong>Remediation</strong> Review the loaded policy before enabling a hybrid group.</p>
+<p><strong>Standards</strong> </p>
+<p><strong>References</strong> </p>
+<p><strong>Timestamp</strong> 2026-12-06T00:00:00Z</p>
+<pre>{
+  &quot;ServerProtocol&quot;: &quot;TLS 1.2&quot;,
+  &quot;HybridGroup&quot;: &quot;Unconfirmed&quot;
+}</pre>
+</details>
+<details data-severity="Low"><summary>Applications | Application upgrade dependencies | Warning</summary>
+<p><strong>Id</strong> APP-SERVICES</p>
+<p><strong>Description</strong> Application upgrade dependencies</p>
+<p><strong>Component</strong> Local system</p>
+<p><strong>Algorithm</strong> Unknown</p>
+<p><strong>Configuration</strong> Unknown</p>
+<p><strong>EvidenceLevel</strong> None</p>
+<p><strong>Confidence</strong> Low</p>
+<p><strong>Severity</strong> Low</p>
+<p><strong>Risk</strong> No quantum-specific conclusion from this check.</p>
+<p><strong>Priority</strong> Review</p>
+<p><strong>Remediation</strong> Confirm vendor support and test application negotiation.</p>
+<p><strong>Standards</strong> NIST NCCoE</p>
+<p><strong>References</strong> https://pages.nist.gov/nccoe-migration-post-quantum-cryptography/</p>
+<p><strong>Timestamp</strong> 2026-12-06T00:00:00Z</p>
+<pre>{
+  &quot;Services&quot;: [
+    &quot;IIS&quot;,
+    &quot;WinRM&quot;
+  ]
+}</pre>
+</details>
+<details data-severity="Informational"><summary>Agility | Centralized policy evidence | Warning</summary>
+<p><strong>Id</strong> AGILITY-POLICY</p>
+<p><strong>Description</strong> Centralized policy evidence</p>
+<p><strong>Component</strong> Local system</p>
+<p><strong>Algorithm</strong> Unknown</p>
+<p><strong>Configuration</strong> Unknown</p>
+<p><strong>EvidenceLevel</strong> Configured</p>
+<p><strong>Confidence</strong> Low</p>
+<p><strong>Severity</strong> Informational</p>
+<p><strong>Risk</strong> No quantum-specific conclusion from this check.</p>
+<p><strong>Priority</strong> Review</p>
+<p><strong>Remediation</strong> Review this control in its documented scope.</p>
+<p><strong>Standards</strong> </p>
+<p><strong>References</strong> </p>
+<p><strong>Timestamp</strong> 2026-12-06T00:00:00Z</p>
+</details>
+<details data-severity="Informational"><summary>Agility | Migration governance | Manual Review Required</summary>
+<p><strong>Id</strong> AGILITY-MANUAL</p>
+<p><strong>Description</strong> Migration governance</p>
+<p><strong>Component</strong> Local system</p>
+<p><strong>Algorithm</strong> Unknown</p>
+<p><strong>Configuration</strong> Unknown</p>
+<p><strong>EvidenceLevel</strong> None</p>
+<p><strong>Confidence</strong> Low</p>
+<p><strong>Severity</strong> Informational</p>
+<p><strong>Risk</strong> No quantum-specific conclusion from this check.</p>
+<p><strong>Priority</strong> Review</p>
+<p><strong>Remediation</strong> Assign owners for migration and rollback.</p>
+<p><strong>Standards</strong> CISA Quantum Readiness, NSA CNSA 2.0</p>
+<p><strong>References</strong> https://www.cisa.gov/sites/default/files/2023-08/Quantum-Readiness%20-%20Migration%20to%20Post-Quantum%20Cryptography_508c.pdf, https://www.nsa.gov/Resources/CNSA-Suite/</p>
+<p><strong>Timestamp</strong> 2026-12-06T00:00:00Z</p>
+</details>
+<details data-severity="Informational"><summary>Data | SMB encryption evidence | Warning</summary>
+<p><strong>Id</strong> DATA-SMB</p>
+<p><strong>Description</strong> SMB encryption evidence</p>
+<p><strong>Component</strong> Local system</p>
+<p><strong>Algorithm</strong> Unknown</p>
+<p><strong>Configuration</strong> Unknown</p>
+<p><strong>EvidenceLevel</strong> Configured</p>
+<p><strong>Confidence</strong> Low</p>
+<p><strong>Severity</strong> Informational</p>
+<p><strong>Risk</strong> No quantum-specific conclusion from this check.</p>
+<p><strong>Priority</strong> Review</p>
+<p><strong>Remediation</strong> Review this control in its documented scope.</p>
+<p><strong>Standards</strong> </p>
+<p><strong>References</strong> </p>
+<p><strong>Timestamp</strong> 2026-12-06T00:00:00Z</p>
+<pre>{
+  &quot;EncryptData&quot;: true,
+  &quot;Cipher&quot;: &quot;AES-256-GCM&quot;
+}</pre>
+</details>
+<details data-severity="Informational"><summary>Data | BitLocker inventory | Unknown</summary>
+<p><strong>Id</strong> DATA-BITLOCKER</p>
+<p><strong>Description</strong> BitLocker inventory</p>
+<p><strong>Component</strong> Local system</p>
+<p><strong>Algorithm</strong> Unknown</p>
+<p><strong>Configuration</strong> Unknown</p>
+<p><strong>EvidenceLevel</strong> None</p>
+<p><strong>Confidence</strong> Low</p>
+<p><strong>Severity</strong> Informational</p>
+<p><strong>Risk</strong> No quantum-specific conclusion from this check.</p>
+<p><strong>Priority</strong> Review</p>
+<p><strong>Remediation</strong> Review this control in its documented scope.</p>
+<p><strong>Standards</strong> </p>
+<p><strong>References</strong> </p>
+<p><strong>Timestamp</strong> 2026-12-06T00:00:00Z</p>
+</details>
+</section>
+<section><h2>Standards traceability</h2><table><thead><tr><th>Source</th><th>Status and applicability</th><th>Guidance and checks</th></tr></thead><tbody>
+<tr><td><a rel="noreferrer" href="https://csrc.nist.gov/pubs/fips/203/final">FIPS 203</a></td><td>Final | When assessing standardized KEMs</td><td>ML-KEM parameter sets and operations | PROVIDER-KEM, TLS-ENDPOINT</td></tr>
+<tr><td><a rel="noreferrer" href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204</a></td><td>Final | When assessing standardized lattice signatures</td><td>ML-DSA signature generation and verification | PROVIDER-MLDSA, CERT-INVENTORY, ADCS-LOCAL</td></tr>
+<tr><td><a rel="noreferrer" href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205</a></td><td>Final | When assessing standardized hash-based signatures</td><td>SLH-DSA signature generation and verification | PROVIDER-SLHDSA, CERT-INVENTORY</td></tr>
+<tr><td><a rel="noreferrer" href="https://csrc.nist.gov/pubs/ir/8547/final">NIST IR 8547</a></td><td>Final (2026-10-27) | Transition guidance</td><td>Inventory and plan replacement of quantum-vulnerable public-key uses | CRYPTO-INVENTORY, CERT-INVENTORY, TLS-ENDPOINT</td></tr>
+<tr><td><a rel="noreferrer" href="https://pages.nist.gov/nccoe-migration-post-quantum-cryptography/">NIST NCCoE</a></td><td>Migration project guidance | Organizations planning a migration</td><td>Cryptographic discovery and interoperability testing | APP-SERVICES, CRYPTO-INVENTORY</td></tr>
+<tr><td><a rel="noreferrer" href="https://www.cisa.gov/sites/default/files/2023-08/Quantum-Readiness%20-%20Migration%20to%20Post-Quantum%20Cryptography_508c.pdf">CISA Quantum Readiness</a></td><td>Joint advisory | Organizations planning a migration</td><td>Inventory cryptography and develop a migration roadmap | AGILITY-MANUAL, CRYPTO-INVENTORY</td></tr>
+<tr><td><a rel="noreferrer" href="https://www.nsa.gov/Resources/CNSA-Suite/">NSA CNSA 2.0</a></td><td>Suite and implementation guidance | Relevant National Security Systems and associated programs. Confirm scope with the system owner.</td><td>Check algorithm and transition requirements for the applicable profile | AGILITY-MANUAL, CERT-INVENTORY</td></tr>
+<tr><td><a rel="noreferrer" href="https://datatracker.ietf.org/doc/rfc10024/">RFC 10024</a></td><td>Proposed Standard RFC | TLS 1.3 hybrid group observations</td><td>X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024 | TLS-ENDPOINT</td></tr>
+</tbody></table><h2>Assessment limitations and next steps</h2><ul>
+<li>Demonstration data. Use a real assessment before prioritizing migration.</li>
+<li>Validate the full client-to-server and certificate lifecycle before declaring a workload ready.</li>
+</ul></section></main>
+<script>
+document.querySelectorAll(".filter").forEach(input => {
+  const section = input.closest("section");
+  const severity = section.querySelector(".severity");
+  const update = () => {
+    const query = input.value.toLowerCase().trim();
+    section.querySelectorAll("details").forEach(finding => {
+      finding.hidden = !(finding.textContent.toLowerCase().includes(query) && (!severity.value || severity.value === finding.dataset.severity));
+    });
+  };
+  input.addEventListener("input", update);
+  severity.addEventListener("change", update);
+});
+</script></body></html>

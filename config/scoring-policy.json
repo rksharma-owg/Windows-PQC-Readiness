@@ -1,0 +1,43 @@
+{
+  "MinimumCoverage": 70,
+  "Weights": {
+    "Platform": 15,
+    "Inventory": 15,
+    "TLS": 20,
+    "PKI": 20,
+    "Applications": 15,
+    "Agility": 10,
+    "Data": 5
+  },
+  "Controls": {
+    "Platform": [
+      "PLATFORM-CNG"
+    ],
+    "Inventory": [
+      "CRYPTO-INVENTORY"
+    ],
+    "TLS": [
+      "TLS-POLICY",
+      "TLS-ENDPOINT"
+    ],
+    "PKI": [
+      "CERT-INVENTORY"
+    ],
+    "Applications": [
+      "APP-SERVICES"
+    ],
+    "Agility": [
+      "AGILITY-POLICY",
+      "AGILITY-MANUAL"
+    ],
+    "Data": [
+      "DATA-SMB",
+      "DATA-BITLOCKER"
+    ]
+  },
+  "StatusPoints": {
+    "Pass": 1,
+    "Warning": 0.5,
+    "Fail": 0
+  }
+}

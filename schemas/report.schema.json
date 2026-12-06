@@ -1,0 +1,299 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Windows PQC Readiness report",
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "properties": {
+        "Id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]+$"
+        },
+        "Category": {
+          "type": "string"
+        },
+        "Title": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "Status": {
+          "type": "string",
+          "enum": [
+            "Pass",
+            "Fail",
+            "Warning",
+            "Unknown",
+            "Not Applicable",
+            "Not Tested",
+            "Manual Review Required"
+          ]
+        },
+        "Severity": {
+          "type": "string",
+          "enum": [
+            "Critical",
+            "High",
+            "Medium",
+            "Low",
+            "Informational"
+          ]
+        },
+        "Component": {
+          "type": "string"
+        },
+        "Algorithm": {
+          "type": "string"
+        },
+        "Configuration": {
+          "type": "string"
+        },
+        "Evidence": {},
+        "Risk": {
+          "type": "string"
+        },
+        "Confidence": {
+          "type": "string",
+          "enum": [
+            "High",
+            "Medium",
+            "Low"
+          ]
+        },
+        "EvidenceLevel": {
+          "type": "string",
+          "enum": [
+            "None",
+            "Available",
+            "Configured",
+            "Observed",
+            "Validated"
+          ]
+        },
+        "Standards": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "Remediation": {
+          "type": "string"
+        },
+        "Priority": {
+          "type": "string"
+        },
+        "References": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "Timestamp": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "Id",
+        "Category",
+        "Title",
+        "Description",
+        "Status",
+        "Severity",
+        "Component",
+        "Algorithm",
+        "Configuration",
+        "Evidence",
+        "Risk",
+        "Confidence",
+        "EvidenceLevel",
+        "Standards",
+        "Remediation",
+        "Priority",
+        "References",
+        "Timestamp"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "SchemaVersion": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "GeneratedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "DataClassification": {
+      "type": "string"
+    },
+    "Assessments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Target": {
+            "type": "string"
+          },
+          "Findings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/finding"
+            }
+          },
+          "Readiness": {
+            "type": "object",
+            "properties": {
+              "Model": {
+                "type": "string"
+              },
+              "Score": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100
+              },
+              "Coverage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "MinimumCoverage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "Maturity": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "MaturityLabel": {
+                "type": "string"
+              },
+              "Categories": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Category": {
+                      "type": "string"
+                    },
+                    "Coverage": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "Score": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [
+                    "Category",
+                    "Coverage",
+                    "Score"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "RemainingClassicalDependencies": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "ValidatedPqcEndpoints": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "Model",
+              "Score",
+              "Coverage",
+              "MinimumCoverage",
+              "Maturity",
+              "MaturityLabel",
+              "Categories",
+              "RemainingClassicalDependencies",
+              "ValidatedPqcEndpoints"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "Target",
+          "Findings",
+          "Readiness"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "Standards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Id": {
+            "type": "string"
+          },
+          "Status": {
+            "type": "string"
+          },
+          "Applicability": {
+            "type": "string"
+          },
+          "Guidance": {
+            "type": "string"
+          },
+          "Controls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "Url": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "Id",
+          "Status",
+          "Applicability",
+          "Guidance",
+          "Controls",
+          "Url"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "Limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "SchemaVersion",
+    "GeneratedAt",
+    "DataClassification",
+    "Assessments",
+    "Standards",
+    "Limitations"
+  ],
+  "additionalProperties": false
+}

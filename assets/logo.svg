@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 110" width="110" height="110" role="img" aria-label="PQC readiness">
+  <rect width="110" height="110" rx="20" fill="#102c48"/>
+  <path d="M55 19 85 31v22c0 18-12 29-30 39-18-10-30-21-30-39V31z" fill="none" stroke="#a9dcff" stroke-width="4"/>
+  <path d="M39 54h32M47 46l-8 8 8 8M63 46l8 8-8 8" fill="none" stroke="#59d8bc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

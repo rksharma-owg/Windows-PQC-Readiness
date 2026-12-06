@@ -1,0 +1,14 @@
+/dist/
+/Reports/
+/coverage.xml
+/pqc-readiness-*.html
+/pqc-readiness-*.json
+/pqc-readiness-*.csv
+/tests/output/
+*.pfx
+*.p12
+*.key
+*.pem
+.env
+.DS_Store
+/testResults.xml
