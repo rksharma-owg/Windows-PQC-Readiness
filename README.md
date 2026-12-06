@@ -2,7 +2,7 @@
 
 # Windows PQC Readiness
 
-A read-only PowerShell assessment for security teams, Windows administrators, architects and auditors planning a post-quantum cryptography migration. Inventory cryptographic dependencies and record the evidence behind each finding before deciding which workloads to migrate.
+A read-only PowerShell assessment for security teams, Windows administrators, architects and auditors planning a post-quantum cryptography migration on Windows Server or Windows clients. Inventory cryptographic dependencies and record the evidence behind each finding before deciding which workloads to migrate.
 
 ## Quick start
 
@@ -54,6 +54,7 @@ flowchart LR
 | --- | --- |
 | Windows Server 2016, 2019, 2022 and 2025 | Inventory with feature detection and evidence-based fallbacks |
 | Windows Server Core | PowerShell execution and offline report transfer |
+| Windows 10 and 11 | Local client collection. See the platform matrix for verified builds and architectures. |
 | Windows PowerShell 5.1 | Core scan, reports and existing WinRM |
 | PowerShell 7.x | Core scan and reports, with Windows module availability varying by release |
 | Other operating systems | Windows inventory reports Unknown. Local reports and supported opt-in endpoint tests remain available. |
