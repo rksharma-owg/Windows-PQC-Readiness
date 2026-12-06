@@ -31,8 +31,20 @@ jobs:
         run: |
           $directory = Join-Path $env:RUNNER_TEMP pqc-test-modules
           New-Item -ItemType Directory -Path $directory -Force | Out-Null
-          Save-Module Pester -RequiredVersion 5.7.1 -Path $directory -Force
-          Save-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Path $directory -Force
+          # Fetch pinned packages directly so a repository search failure cannot hide them.
+          $packages = @(
+            @{ Name = 'Pester'; Version = '5.7.1'; Sha256 = '4a27904c6814a5fbe4758f8e49861f6a1994aee77b71165a5c43c0371ba6c580' }
+            @{ Name = 'PSScriptAnalyzer'; Version = '1.25.0'; Sha256 = '14e634c828eb98efb9f40b2918ba90f139ed5eccdf663a2a747736d996995d60' }
+          )
+          foreach ($package in $packages) {
+            $archive = Join-Path $env:RUNNER_TEMP "$($package.Name).zip"
+            $uri = "https://www.powershellgallery.com/api/v2/package/$($package.Name)/$($package.Version)"
+            Invoke-WebRequest -Uri $uri -OutFile $archive -MaximumRetryCount 3 -RetryIntervalSec 5 -ConnectionTimeoutSeconds 30 -OperationTimeoutSeconds 60
+            if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $package.Sha256) {
+              throw "Unexpected SHA-256 for $($package.Name) $($package.Version)."
+            }
+            Expand-Archive -LiteralPath $archive -DestinationPath (Join-Path $directory "$($package.Name)/$($package.Version)")
+          }
       - name: Test and analyze
         run: |
           $env:PSModulePath = (Join-Path $env:RUNNER_TEMP pqc-test-modules) + [IO.Path]::PathSeparator + $env:PSModulePath
