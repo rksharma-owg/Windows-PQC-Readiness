@@ -8,13 +8,13 @@ function ConvertTo-PqcCertificateEvidence {
     $publicKey = $null
     try {
         switch ($key.Name) {
-            'RSA' { $publicKey = [System.Security.Cryptography.X509Certificates.RSACertificateExtensions]::GetRSAPublicKey($Certificate) }
+            'RSA' { $publicKey = $Certificate.PublicKey.Key }
             'ECC' { $publicKey = [System.Security.Cryptography.X509Certificates.ECDsaCertificateExtensions]::GetECDsaPublicKey($Certificate) }
-            'DSA' { $publicKey = [System.Security.Cryptography.X509Certificates.DSACertificateExtensions]::GetDSAPublicKey($Certificate) }
+            'DSA' { $publicKey = $Certificate.PublicKey.Key }
         }
         if ($publicKey) { $bits = $publicKey.KeySize }
     } catch {
-        Write-Verbose 'Public key length could not be decoded.'
+        Write-Verbose ('Public key length could not be decoded: ' + $_.Exception.GetType().Name)
     } finally {
         if ($publicKey) { $publicKey.Dispose() }
     }
@@ -36,8 +36,19 @@ function ConvertTo-PqcCertificateEvidence {
         Signature = $signature.Name
         SignatureOid = $signatureOid
         SignatureClass = $signature.Class
+        NotBefore = $Certificate.NotBefore.ToUniversalTime().ToString('o')
         NotAfter = $Certificate.NotAfter.ToUniversalTime().ToString('o')
         EKUs = $ekus
+    }
+}
+
+function Find-PqcWeakPersonalKey {
+    param([object[]]$Certificates,[datetime]$Now = [datetime]::UtcNow)
+    $Certificates | Where-Object {
+        $_.Store -in 'LocalMachine\My','CurrentUser\My' -and
+        $_.PublicKey -eq 'RSA' -and $_.KeyBits -gt 0 -and $_.KeyBits -le 1024 -and
+        [datetimeoffset]$_.NotBefore -le [datetimeoffset]$Now -and
+        [datetimeoffset]$_.NotAfter -gt [datetimeoffset]$Now
     }
 }
 
@@ -77,5 +88,9 @@ function Get-PqcCertificateInventory {
         ClassicalCertificates = $classical.Count
         CompleteWithinStoreLimits = $complete
     } -Risk 'Classical public-key dependencies require migration planning based on certificate usage and relying parties.' -Remediation 'Map certificates to workloads. Validate trust chains and relying-party support before replacing or parallelizing PKI.'
+    $weak = @(Find-PqcWeakPersonalKey $rows)
+    if ($weak.Count) {
+        New-PqcFinding -Id CERT-WEAK-KEY -Category PKI -Title 'Weak RSA keys in a personal certificate store' -Status Warning -Severity High -Confidence High -Algorithm 'RSA (1024 bits or less)' -EvidenceLevel Observed -Evidence $weak -Priority 'High' -Risk 'The observed keys fall below current classical security expectations and depend on quantum-vulnerable public-key cryptography.' -Remediation 'Confirm whether these certificates are bound to a workload and replace active weak keys promptly.'
+    }
     New-PqcFinding -Id CERT-CHAINS -Category PKI -Title 'Trust chains and enterprise stores' -Status 'Manual Review Required' -Description 'The inventory lists local trust anchors and intermediates. Building chains can contact AIA or revocation endpoints and is outside collection scope.' -Remediation 'Review enterprise stores and each workload chain using approved offline or controlled PKI tooling.'
 }

@@ -27,8 +27,10 @@ function Get-PqcDirectory {
     if ($ScanMode -eq 'Deep') {
         $kerberos = Read-PqcRegistry 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\Kerberos\Parameters'
         $kdc = Read-PqcRegistry 'HKLM:\SYSTEM\CurrentControlSet\Services\Kdc'
+        $interactive = Read-PqcRegistry 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'
         New-PqcFinding -Id AD-LOCAL -Category PKI -Title 'Local directory and Kerberos evidence' -Status 'Manual Review Required' -Evidence @{
             DirectoryService = $ntds.State
+            LocalSmartCardRequirement = $interactive.Values.scforceoption
             LocalEncryptionTypes = $kerberos.Values.SupportedEncryptionTypes
             KdcDefaultEncryptionTypes = $kdc.Values.DefaultDomainSupportedEncTypes
         } -Remediation 'Use separately authorized directory inventory for template, domain Kerberos, LDAPS and smart card dependencies.'

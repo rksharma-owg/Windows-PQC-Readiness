@@ -16,7 +16,7 @@ function ConvertTo-PqcEndpoint {
     [pscustomobject]@{ Host = $name; Port = $port; Address = $Value; IsIp = [Net.IPAddress]::TryParse($name,[ref]$address) }
 }
 
-function Invoke-PqcOpenSsl {
+function Invoke-PqcBoundedProcess {
     param([string]$Executable,[string[]]$Arguments,[int]$TimeoutSeconds)
     # Callers supply fixed tokens and validated endpoint names only.
     $info = New-Object Diagnostics.ProcessStartInfo
@@ -33,10 +33,10 @@ function Invoke-PqcOpenSsl {
         $stdout = $process.StandardOutput.ReadToEndAsync()
         $stderr = $process.StandardError.ReadToEndAsync()
         if (-not $process.WaitForExit($TimeoutSeconds * 1000)) {
-            try { $process.Kill() } catch { Write-Verbose 'OpenSSL exited before cancellation.' }
-            throw 'OpenSSL operation timed out.'
+            try { $process.Kill() } catch { Write-Verbose 'Local command exited before cancellation.' }
+            throw 'Local command timed out.'
         }
-        if (-not [Threading.Tasks.Task]::WaitAll(@($stdout,$stderr),1000)) { throw 'OpenSSL output did not close.' }
+        if (-not [Threading.Tasks.Task]::WaitAll(@($stdout,$stderr),1000)) { throw 'Local command output did not close.' }
         [pscustomobject]@{ ExitCode = $process.ExitCode; Output = $stdout.Result + "`n" + $stderr.Result }
     } finally {
         $process.Dispose()
@@ -72,11 +72,11 @@ function Get-PqcTlsEndpointFinding {
         return
     }
     try {
-        $version = Invoke-PqcOpenSsl $Executable @('version') $TimeoutSeconds
+        $version = Invoke-PqcBoundedProcess $Executable @('version') $TimeoutSeconds
         if ($version.ExitCode -ne 0 -or $version.Output -notmatch '(?m)^OpenSSL\s+[0-9]') { throw 'Unsupported OpenSSL executable.' }
         $toolVersion = ($version.Output -split '\r?\n')[0]
         $identity = if ($Endpoint.IsIp) { @('-verify_ip',$Endpoint.Host) } else { @('-servername',$Endpoint.Host,'-verify_hostname',$Endpoint.Host) }
-        $result = Invoke-PqcOpenSsl $Executable (@('s_client','-connect',$Endpoint.Address,'-brief','-verify_return_error') + $identity) $TimeoutSeconds
+        $result = Invoke-PqcBoundedProcess $Executable (@('s_client','-connect',$Endpoint.Address,'-brief','-verify_return_error') + $identity) $TimeoutSeconds
         $parsed = ConvertFrom-PqcHandshake $result.Output
         $observed = $result.ExitCode -eq 0 -and $parsed.Protocol -and $parsed.Verification -eq 'OK'
         $known = $observed -and $parsed.Class -ne 'Unknown'

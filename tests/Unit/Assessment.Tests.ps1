@@ -110,3 +110,23 @@ Describe 'Runtime capability boundary' {
         }
     }
 }
+Describe 'Observed weak keys' {
+    It 'flags a currently valid personal-store RSA-1024 certificate for priority review' {
+        $row = [pscustomobject]@{ Store = 'LocalMachine\My'; PublicKey = 'RSA'; KeyBits = 1024; NotBefore = '2026-01-01T00:00:00Z'; NotAfter = '2030-01-01T00:00:00Z' }
+        @(Find-PqcWeakPersonalKey @($row) ([datetime]'2027-01-01')).Count | Should -Be 1
+    }
+    It 'excludes a root-store observation and an expired personal-store certificate' {
+        $rows = @(
+            [pscustomobject]@{ Store = 'LocalMachine\Root'; PublicKey = 'RSA'; KeyBits = 1024; NotBefore = '2026-01-01T00:00:00Z'; NotAfter = '2030-01-01T00:00:00Z' },
+            [pscustomobject]@{ Store = 'LocalMachine\My'; PublicKey = 'RSA'; KeyBits = 1024; NotBefore = '2026-01-01T00:00:00Z'; NotAfter = '2026-12-30T00:00:00Z' }
+        )
+        @(Find-PqcWeakPersonalKey $rows ([datetime]'2027-01-01')).Count | Should -Be 0
+    }
+}
+Describe 'Bounded process execution' {
+    It 'enforces its deadline against a real long-running command' {
+        $executable = (Get-Process -Id $PID).Path
+        { Invoke-PqcBoundedProcess $executable @('-NoProfile','-Command','Start-Sleep','-Seconds','15') 2 } |
+            Should -Throw '*timed out*'
+    }
+}

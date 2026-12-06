@@ -8,6 +8,13 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 namespace PqcReadiness {
     public static class Native {
+        // NCryptProviderName contains exactly two pointer-sized fields.
+        [StructLayout(LayoutKind.Sequential)]
+        private struct ProviderName {
+            public IntPtr Name;
+            public IntPtr Comment;
+        }
+
         [DllImport("bcrypt.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
         private static extern int BCryptOpenAlgorithmProvider(out IntPtr handle, string algorithm, string implementation, uint flags);
         [DllImport("bcrypt.dll")]
@@ -26,13 +33,14 @@ namespace PqcReadiness {
         public static string[] StorageProviders() {
             uint count;
             IntPtr list;
-            int status = NCryptEnumStorageProviders(out count, out list, 0);
+            int status = NCryptEnumStorageProviders(out count, out list, 0x40);
             if (status != 0) throw new InvalidOperationException("NCryptEnumStorageProviders: " + status);
             try {
                 var names = new List<string>();
-                int size = IntPtr.Size * 3;
+                int size = Marshal.SizeOf(typeof(ProviderName));
                 for (int i = 0; i < count && i < 100; i++) {
-                    names.Add(Marshal.PtrToStringUni(Marshal.ReadIntPtr(list, i * size)));
+                    var entry = (ProviderName)Marshal.PtrToStructure(IntPtr.Add(list, i * size), typeof(ProviderName));
+                    if (entry.Name != IntPtr.Zero) names.Add(Marshal.PtrToStringUni(entry.Name));
                 }
                 return names.ToArray();
             } finally {
@@ -111,5 +119,29 @@ function Get-PqcRuntimeAlgorithm {
             }
         }
         New-PqcFinding -Id $probe.Id -Category Inventory -Title '.NET runtime cryptographic self-test' -Status $status -Severity $severity -Algorithm $probe.Algorithm -EvidenceLevel $stage -Evidence $evidence -Description 'Optional in-memory cryptographic operations exercise the current PowerShell .NET runtime only.'
+    }
+}
+
+function Get-PqcOpenSslProvider {
+    $application = Get-Command 'openssl' -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $application) {
+        New-PqcFinding -Id PROVIDER-OPENSSL -Category Inventory -Title 'OpenSSL provider capabilities' -Status 'Not Tested' -Description 'No OpenSSL application was available on PATH.'
+        return
+    }
+    try {
+        $version = Invoke-PqcBoundedProcess $application.Source @('version') 5
+        if ($version.ExitCode -ne 0 -or $version.Output -notmatch '(?m)^OpenSSL\s+[0-9]') { throw 'Unsupported OpenSSL executable.' }
+        $providers = Invoke-PqcBoundedProcess $application.Source @('list','-providers') 5
+        $kem = Invoke-PqcBoundedProcess $application.Source @('list','-kem-algorithms') 5
+        $signatures = Invoke-PqcBoundedProcess $application.Source @('list','-signature-algorithms') 5
+        $rows = @(($kem.Output + "`n" + $signatures.Output) -split '\r?\n' | Where-Object { $_ -match 'ML-?KEM|ML-?DSA|SLH-?DSA' } | Select-Object -First 60)
+        $status = if ($providers.ExitCode -eq 0 -and $kem.ExitCode -eq 0 -and $signatures.ExitCode -eq 0) { 'Pass' } else { 'Unknown' }
+        New-PqcFinding -Id PROVIDER-OPENSSL -Category Inventory -Title 'OpenSSL provider capabilities' -Status $status -EvidenceLevel Available -Evidence @{
+            Version = ($version.Output -split '\r?\n')[0]
+            Providers = @($providers.Output -split '\r?\n' | Select-Object -First 50)
+            PQCAlgorithmEntries = $rows
+        } -Description 'Listings describe the configured OpenSSL command. Installed Windows applications can use other libraries or providers.'
+    } catch {
+        New-PqcFinding -Id PROVIDER-OPENSSL -Category Inventory -Title 'OpenSSL provider capabilities' -Status Unknown
     }
 }

@@ -15,9 +15,10 @@ function Invoke-PqcCollector {
             Get-PqcCryptoInventory $certificates $providers $tls
             Get-PqcDirectory $ScanMode
             Get-PqcApplication $ScanMode
-            Get-PqcDataProtection
+            Get-PqcDataProtection $ScanMode
             Get-PqcAgility
         }
+        if ($ScanMode -eq 'Deep') { Get-PqcOpenSslProvider }
         Get-PqcRuntimeAlgorithm -EnableCryptoSelfTest:$EnableCryptoSelfTest
     )
     [pscustomobject]@{ Target = $target; Findings = $findings }

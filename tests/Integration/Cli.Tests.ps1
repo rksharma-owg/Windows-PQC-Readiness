@@ -18,6 +18,7 @@ Describe 'Assessment command line' {
         $report.Assessments[0].Findings.Id | Should -Contain 'PLATFORM-OS'
         if ([Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT) {
             $report.Assessments[0].Findings.Id | Should -Contain 'PLATFORM-CNG'
+            $report.Assessments[0].Findings.Id | Should -Contain 'PROVIDER-STORAGE'
             $report.Assessments[0].Findings.Id | Should -Contain 'TLS-POLICY'
             $report.Assessments[0].Findings.Id | Should -Contain 'CERT-INVENTORY'
         } else {

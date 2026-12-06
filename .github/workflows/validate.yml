@@ -26,17 +26,22 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Install pinned test tooling
+      - name: Download pinned test tooling
+        shell: pwsh
         run: |
-          [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-          Install-Module Pester -RequiredVersion 5.7.1 -Scope CurrentUser -Force -SkipPublisherCheck
-          Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Scope CurrentUser -Force
+          $directory = Join-Path $env:RUNNER_TEMP pqc-test-modules
+          New-Item -ItemType Directory -Path $directory -Force | Out-Null
+          Save-Module Pester -RequiredVersion 5.7.1 -Path $directory -Force
+          Save-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Path $directory -Force
       - name: Test and analyze
-        run: ./scripts/Test-Project.ps1
+        run: |
+          $env:PSModulePath = (Join-Path $env:RUNNER_TEMP pqc-test-modules) + [IO.Path]::PathSeparator + $env:PSModulePath
+          $PSVersionTable | Out-Host
+          ./scripts/Test-Project.ps1
       - name: Build release and smoke-test standalone
         run: |
           ./scripts/Build-Release.ps1
-          & (Get-Command ${{ matrix.shell }}).Source -NoProfile -File ./dist/Test-PQCReadiness.ps1 -Anonymize -ReportFormat JSON
+          & (Get-Command ${{ matrix.shell }}).Source -NoProfile -File ./dist/Test-PQCReadiness.ps1 -ScanMode Deep -Anonymize -ReportFormat JSON
           if ($LASTEXITCODE -ne 0) { throw "Standalone exit code $LASTEXITCODE" }
       - name: Upload packaged assets
         if: matrix.os == 'windows-2025' && matrix.shell == 'pwsh'
