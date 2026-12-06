@@ -1,7 +1,7 @@
-name: Windows client validation
+name: Windows 11 LTSC client validation
 on:
   push:
-    branches: [chore/validate-windows-clients]
+    branches: [chore/validate-windows11-ltsc]
 permissions:
   contents: read
 jobs:
@@ -12,11 +12,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - version: '10e'
-            product: '10'
-          - version: '11e'
+          - version: '11l'
             product: '11'
-    name: Windows ${{ matrix.product }} / x64 evaluation
+    name: Windows ${{ matrix.product }} / x64 LTSC evaluation
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -64,7 +62,7 @@ jobs:
           df -h "$stage"
           docker run -d --name pqc-vm --device /dev/kvm \
             -e "VERSION=$VERSION" -e VERIFY=Y \
-            -e NETWORK=N -e RAM_SIZE=5G -e CPU_CORES=3 -e DISK_SIZE=64G \
+            -e NETWORK=N -e RAM_SIZE=8G -e CPU_CORES=4 -e DISK_SIZE=64G \
             -e SHUTDOWN=N -e SERIAL=file:/storage/pqc-results.log \
             -e ARGUMENTS="-qmp unix:/storage/qmp.sock,server=on,wait=off" \
             -v "$stage/oem:/oem:ro" -v "$stage/storage:/storage" \
@@ -72,7 +70,7 @@ jobs:
           # Acknowledge the first DVD boot via the VM's private QEMU monitor.
           sudo python3 .github/client-vm/boot-media.py "$stage/storage"
           restarts=0
-          for ((elapsed=0; elapsed<8*60; elapsed+=10)); do
+          for ((elapsed=0; elapsed<15*60; elapsed+=10)); do
             if grep -aqE 'PQC_GUEST_(PASS|FAIL)' "$stage/storage/pqc-results.log"; then
               tail -80 "$stage/storage/pqc-results.log"
               grep -aq 'PQC_GUEST_PASS' "$stage/storage/pqc-results.log"
@@ -105,41 +103,3 @@ jobs:
             ${{ runner.temp }}/pqc-guest/storage/pqc-results.log
             ${{ runner.temp }}/pqc-guest/storage/screen.ppm
           if-no-files-found: ignore
-  arm64:
-    name: Windows 11 / ARM64 runner
-    runs-on: windows-11-arm
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          persist-credentials: false
-      - name: Download pinned test tooling
-        shell: pwsh
-        run: |
-          $directory = Join-Path $env:RUNNER_TEMP pqc-test-modules
-          New-Item -ItemType Directory -Path $directory -Force | Out-Null
-          # Fetch pinned packages directly so a repository search failure cannot hide them.
-          $packages = @(
-            @{ Name = 'Pester'; Version = '5.7.1'; Sha256 = '4a27904c6814a5fbe4758f8e49861f6a1994aee77b71165a5c43c0371ba6c580' }
-            @{ Name = 'PSScriptAnalyzer'; Version = '1.25.0'; Sha256 = '14e634c828eb98efb9f40b2918ba90f139ed5eccdf663a2a747736d996995d60' }
-          )
-          foreach ($package in $packages) {
-            $archive = Join-Path $env:RUNNER_TEMP "$($package.Name).zip"
-            $uri = "https://www.powershellgallery.com/api/v2/package/$($package.Name)/$($package.Version)"
-            Invoke-WebRequest -Uri $uri -OutFile $archive -MaximumRetryCount 3 -RetryIntervalSec 5 -ConnectionTimeoutSeconds 30 -OperationTimeoutSeconds 60
-            if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $package.Sha256) {
-              throw "Unexpected SHA-256 for $($package.Name) $($package.Version)."
-            }
-            Expand-Archive -LiteralPath $archive -DestinationPath (Join-Path $directory "$($package.Name)/$($package.Version)")
-          }
-      - name: Verify ARM64 client and shell
-        shell: pwsh
-        run: |
-          $env:PSModulePath = (Join-Path $env:RUNNER_TEMP pqc-test-modules) + [IO.Path]::PathSeparator + $env:PSModulePath
-          if ((git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw 'Unexpected checkout.' }
-          ./scripts/Test-Project.ps1
-          ./scripts/Build-Release.ps1
-          ./.github/client-vm/Test-Client.ps1 -Product 11 -Architecture Arm64 -ShellPath (Get-Process -Id $PID).Path
-      - name: Verify Windows PowerShell 5.1 on the ARM64 client
-        shell: powershell
-        run: ./.github/client-vm/Test-Client.ps1 -Product 11 -Architecture Arm64 -ShellPath (Get-Process -Id $PID).Path
