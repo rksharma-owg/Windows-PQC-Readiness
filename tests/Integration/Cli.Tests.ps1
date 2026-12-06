@@ -45,7 +45,7 @@ Describe 'Assessment command line' {
     }
     It 'produces a scoped failure on an unavailable remoting target' {
         $destination = Join-Path $TestDrive remote
-        & $shell -NoProfile -File $entry -ComputerName '127.0.0.1' -TimeoutSeconds 2 -Anonymize -ReportFormat JSON -OutputPath $destination
+        & $shell -NoProfile -File $entry -ComputerName 'pqc-no-endpoint.invalid' -TimeoutSeconds 2 -Anonymize -ReportFormat JSON -OutputPath $destination
         $LASTEXITCODE | Should -Be 2
         $report = Get-Content (Get-ChildItem $destination -Filter '*.json').FullName -Raw | ConvertFrom-Json
         $report.Assessments[0].Findings[0].Id | Should -Be REMOTE-CONNECTION
