@@ -63,13 +63,12 @@ jobs:
           stage="$RUNNER_TEMP/pqc-guest"
           df -h "$stage"
           docker run -d --name pqc-vm --device /dev/kvm             -e "VERSION=$VERSION" -e "EDITION=$EDITION" -e VERIFY=Y             -e NETWORK=N -e RAM_SIZE=5G -e CPU_CORES=3 -e DISK_SIZE=40G             -e SERIAL=file:/storage/pqc-results.log             -v "$stage/oem:/oem:ro" -v "$stage/storage:/storage"             docker.io/dockurr/windows@sha256:59f8bed19cfd49cf1701debe34f9df6311e61a4e2ae68aa9f41206e2184e31cc
-          # The launcher shares its default serial console with the firmware boot watcher.
-          # Keep that console and read its output through Docker logging.
+          # Acknowledge the first DVD boot via the VM's private QEMU monitor.
+          python3 .github/legacy-vm/boot-media.py "$stage/storage"
           for ((elapsed=0; elapsed<32*60; elapsed+=10)); do
-            docker logs --tail 300 pqc-vm > "$stage/console.log" 2>&1
-            if grep -aqE 'PQC_GUEST_(PASS|FAIL)' "$stage/console.log"; then
-              grep -aE 'PQC( |_)' "$stage/console.log"
-              grep -aq 'PQC_GUEST_PASS' "$stage/console.log"
+            if grep -aqE 'PQC_GUEST_(PASS|FAIL)' "$stage/storage/pqc-results.log"; then
+              tail -80 "$stage/storage/pqc-results.log"
+              grep -aq 'PQC_GUEST_PASS' "$stage/storage/pqc-results.log"
               exit
             fi
             if [[ "$(docker inspect -f '{{.State.Running}}' pqc-vm)" != true ]]; then exit 1; fi
@@ -81,3 +80,4 @@ jobs:
         if: always()
         run: |
           docker logs --tail 80 pqc-vm || true
+          tail -50 "$RUNNER_TEMP/pqc-guest/storage/pqc-results.log" || true
