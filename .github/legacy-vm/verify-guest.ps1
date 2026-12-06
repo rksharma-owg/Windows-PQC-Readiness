@@ -12,8 +12,6 @@ try {
         throw 'Guest identity differs from the requested test matrix entry.'
     }
     Set-Location C:\OEM\source
-    & .\scripts\Test-Project.ps1
-    $serial.WriteLine('PQC Pester and ScriptAnalyzer passed.')
     & .\scripts\Build-Release.ps1
     foreach ($scenario in @(
         @{ Script = '.\Test-PQCReadiness.ps1'; Mode = 'Basic'; Format = 'All' },
@@ -39,6 +37,8 @@ try {
         $serial.WriteLine(('PQC {0} scan passed with {1} findings. {2}' -f $scenario.Mode,@($findings).Count,
             (($findings | Where-Object Id -in 'PLATFORM-CNG','PLATFORM-ROLES','PROVIDER-STORAGE','CERT-INVENTORY','TLS-POLICY','PROVIDER-KEM' | ForEach-Object { $_.Id + '=' + $_.Status }) -join ', ')))
     }
+    & .\scripts\Test-Project.ps1
+    $serial.WriteLine('PQC Pester and ScriptAnalyzer passed.')
     $serial.WriteLine('PQC_GUEST_PASS')
 } catch {
     $serial.WriteLine(('PQC_GUEST_FAIL: ' + $_.Exception.Message))
