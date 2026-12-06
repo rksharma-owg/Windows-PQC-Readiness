@@ -33,14 +33,20 @@ foreach ($scenario in @(
         $json = $files | Where-Object Extension -eq '.json' | Select-Object -First 1
         $findings = (Get-Content -LiteralPath $json.FullName -Raw -Encoding UTF8 | ConvertFrom-Json).Assessments[0].Findings
         $platform = $findings | Where-Object Id -eq 'PLATFORM-OS'
-        if ($platform.Evidence.Build -ne $os.BuildNumber -or $platform.Evidence.ProductType -ne 1) {
-            throw 'Assessment did not retain the actual client OS identity.'
+        if ($platform.Status -ne 'Pass' -or $platform.Evidence.Build -ne $os.BuildNumber -or
+            $platform.Evidence.ProductType -ne 1 -or $platform.Evidence.PlatformFamily -ne 'Client' -or
+            $platform.Evidence.Release -ne "Windows $Product" -or $platform.Evidence.Architecture -ne $Architecture -or
+            $platform.Evidence.ProcessArchitecture -ne ($processArchitecture -replace '^AMD64$','X64')) {
+            throw "Assessment did not retain the client OS or process identity. $($platform.Evidence | ConvertTo-Json -Compress)"
         }
         foreach ($id in 'PLATFORM-CNG','PROVIDER-STORAGE','CERT-INVENTORY','TLS-POLICY','PROVIDER-KEM') {
             if ($findings.Id -notcontains $id) { throw "Missing $id." }
         }
-        if ($scenario.Mode -eq 'Deep' -and ($findings.Id -notcontains 'PLATFORM-UPDATES' -or $findings.Id -notcontains 'PLATFORM-ROLES')) {
-            throw 'Missing Deep-mode platform checks.'
+        if ($scenario.Mode -eq 'Deep') {
+            $roles = $findings | Where-Object Id -eq 'PLATFORM-ROLES'
+            if ($findings.Id -notcontains 'PLATFORM-UPDATES' -or $roles.Status -ne 'Not Applicable') {
+                throw 'Deep mode did not distinguish client update and server-role collection.'
+            }
         }
         "PQC $($scenario.Mode) passed. Platform status=$($platform.Status), architecture=$($platform.Evidence.Architecture), findings=$(@($findings).Count)"
         $findings | Where-Object Id -in 'PLATFORM-CNG','PROVIDER-STORAGE','PROVIDER-KEM','PROVIDER-MLDSA','PROVIDER-SLHDSA','PLATFORM-ROLES' | ForEach-Object {
