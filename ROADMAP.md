@@ -1,6 +1,6 @@
 # Roadmap
 
-- Extend live validation to Server 2016 and 2019, Server Core and restricted non-administrator accounts.
+- Extend the legacy VM coverage to PowerShell 7, restricted non-administrator accounts and successful authorized WinRM sessions. Add full Server Core VM validation for newer Windows Server releases.
 - Add offline certificate chain reconstruction with documented trust and validation semantics.
 - Add consented enterprise template, LDAPS, smart card and KDC inventories.
 - Cover live SQL Server and IPsec, backup and software supply-chain configuration through supported read-only APIs.
