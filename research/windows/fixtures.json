@@ -1,0 +1,10 @@
+[
+  {"id":"rsa-2048-a","present":true,"key":"RSA","bits":2048,"keyOid":"1.2.840.113549.1.1.1","signatureOid":"1.2.840.113549.1.1.11","signature":"RSA"},
+  {"id":"rsa-3072-b","present":true,"key":"RSA","bits":3072,"keyOid":"1.2.840.113549.1.1.1","signatureOid":"1.2.840.113549.1.1.11","signature":"RSA"},
+  {"id":"ecc-256-a","present":true,"key":"ECC","bits":256,"keyOid":"1.2.840.10045.2.1","signatureOid":"1.2.840.10045.4.3.2","signature":"ECDSA"},
+  {"id":"ecc-384-b","present":true,"key":"ECC","bits":384,"keyOid":"1.2.840.10045.2.1","signatureOid":"1.2.840.10045.4.3.2","signature":"ECDSA"},
+  {"id":"absent-rsa-2048-a","present":false},
+  {"id":"absent-rsa-3072-b","present":false},
+  {"id":"absent-ecc-256-a","present":false},
+  {"id":"absent-ecc-384-b","present":false}
+]

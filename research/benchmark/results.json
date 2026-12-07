@@ -1,0 +1,3617 @@
+{
+  "evidence_type": "synthetic-normalized-fixtures",
+  "expected_rejections": 10,
+  "passed": 100,
+  "results": [
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "cert-public-key": "completed",
+          "cert-public-key:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "cert-public-key/complete",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "cert-public-key": "completed",
+          "cert-public-key:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 2,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "cert-public-key/missed-row",
+      "identity": {
+        "fn": 1,
+        "fp": 0,
+        "tp": 2
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.3333333333333333,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 0.6666666666666666
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "cert-public-key": "completed",
+          "cert-public-key:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "cert-public-key/extra-rows",
+      "identity": {
+        "fn": 0,
+        "fp": 2,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.5,
+        "precision": 0.6,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 1,
+        "tn": 1
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "cert-public-key": "completed",
+          "cert-public-key:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 1
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "cert-public-key/wrong-label",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 0.6666666666666666,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 2,
+        "outcomes": {
+          "cert-public-key": "partial",
+          "cert-public-key:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 1,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "cert-public-key/unclassified-row",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 0.6666666666666666,
+        "coverage": 0.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 2,
+        "outcomes": {
+          "cert-public-key": "denied",
+          "cert-public-key:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 0,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 0,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "cert-public-key/access-denied",
+      "identity": {
+        "fn": 3,
+        "fp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "classification_accuracy": null,
+        "coverage": 0.0,
+        "false_negative_rate": 1.0,
+        "false_positive_rate": null,
+        "precision": null,
+        "recall": 0.0
+      },
+      "negative_universe": null,
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "cert-public-key": "completed",
+          "cert-public-key:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "cert-public-key/identical-duplicate",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "id": "cert-public-key/conflicting-duplicate",
+      "message": "conflicting observed records for cert-public-key/fact-1",
+      "outcome": "expected_rejection"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 2,
+        "outcomes": {
+          "cert-public-key": "completed",
+          "cert-public-key:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 2,
+        "deployment_overclaims": [
+          "cert-public-key/fact-1"
+        ],
+        "mismatched": 1
+      },
+      "id": "cert-public-key/deployment-overclaim",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 0.5,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 1,
+        "outcomes": {
+          "cert-public-key": "unsupported",
+          "cert-public-key:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 0,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 0,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "cert-public-key/unsupported",
+      "identity": {
+        "fn": 3,
+        "fp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "classification_accuracy": null,
+        "coverage": 0.0,
+        "false_negative_rate": 1.0,
+        "false_positive_rate": null,
+        "precision": null,
+        "recall": 0.0
+      },
+      "negative_universe": null,
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "cert-signature": "completed",
+          "cert-signature:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "cert-signature/complete",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "cert-signature": "completed",
+          "cert-signature:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 2,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "cert-signature/missed-row",
+      "identity": {
+        "fn": 1,
+        "fp": 0,
+        "tp": 2
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.3333333333333333,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 0.6666666666666666
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "cert-signature": "completed",
+          "cert-signature:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "cert-signature/extra-rows",
+      "identity": {
+        "fn": 0,
+        "fp": 2,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.5,
+        "precision": 0.6,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 1,
+        "tn": 1
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "cert-signature": "completed",
+          "cert-signature:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 1
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "cert-signature/wrong-label",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 0.6666666666666666,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 2,
+        "outcomes": {
+          "cert-signature": "partial",
+          "cert-signature:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 1,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "cert-signature/unclassified-row",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 0.6666666666666666,
+        "coverage": 0.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 2,
+        "outcomes": {
+          "cert-signature": "denied",
+          "cert-signature:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 0,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 0,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "cert-signature/access-denied",
+      "identity": {
+        "fn": 3,
+        "fp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "classification_accuracy": null,
+        "coverage": 0.0,
+        "false_negative_rate": 1.0,
+        "false_positive_rate": null,
+        "precision": null,
+        "recall": 0.0
+      },
+      "negative_universe": null,
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "cert-signature": "completed",
+          "cert-signature:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "cert-signature/identical-duplicate",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "id": "cert-signature/conflicting-duplicate",
+      "message": "conflicting observed records for cert-signature/fact-1",
+      "outcome": "expected_rejection"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 2,
+        "outcomes": {
+          "cert-signature": "completed",
+          "cert-signature:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 2,
+        "deployment_overclaims": [
+          "cert-signature/fact-1"
+        ],
+        "mismatched": 1
+      },
+      "id": "cert-signature/deployment-overclaim",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 0.5,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 1,
+        "outcomes": {
+          "cert-signature": "unsupported",
+          "cert-signature:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 0,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 0,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "cert-signature/unsupported",
+      "identity": {
+        "fn": 3,
+        "fp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "classification_accuracy": null,
+        "coverage": 0.0,
+        "false_negative_rate": 1.0,
+        "false_positive_rate": null,
+        "precision": null,
+        "recall": 0.0
+      },
+      "negative_universe": null,
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "schannel-protocol": "completed",
+          "schannel-protocol:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "schannel-protocol/complete",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "schannel-protocol": "completed",
+          "schannel-protocol:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 2,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "schannel-protocol/missed-row",
+      "identity": {
+        "fn": 1,
+        "fp": 0,
+        "tp": 2
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.3333333333333333,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 0.6666666666666666
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "schannel-protocol": "completed",
+          "schannel-protocol:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "schannel-protocol/extra-rows",
+      "identity": {
+        "fn": 0,
+        "fp": 2,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.5,
+        "precision": 0.6,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 1,
+        "tn": 1
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "schannel-protocol": "completed",
+          "schannel-protocol:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 1
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "schannel-protocol/wrong-label",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 0.6666666666666666,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 2,
+        "outcomes": {
+          "schannel-protocol": "partial",
+          "schannel-protocol:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 1,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "schannel-protocol/unclassified-row",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 0.6666666666666666,
+        "coverage": 0.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 2,
+        "outcomes": {
+          "schannel-protocol": "denied",
+          "schannel-protocol:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 0,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 0,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "schannel-protocol/access-denied",
+      "identity": {
+        "fn": 3,
+        "fp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "classification_accuracy": null,
+        "coverage": 0.0,
+        "false_negative_rate": 1.0,
+        "false_positive_rate": null,
+        "precision": null,
+        "recall": 0.0
+      },
+      "negative_universe": null,
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "schannel-protocol": "completed",
+          "schannel-protocol:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "schannel-protocol/identical-duplicate",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "id": "schannel-protocol/conflicting-duplicate",
+      "message": "conflicting observed records for schannel-protocol/fact-1",
+      "outcome": "expected_rejection"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 2,
+        "outcomes": {
+          "schannel-protocol": "completed",
+          "schannel-protocol:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 2,
+        "deployment_overclaims": [
+          "schannel-protocol/fact-1"
+        ],
+        "mismatched": 1
+      },
+      "id": "schannel-protocol/deployment-overclaim",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 0.5,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 1,
+        "outcomes": {
+          "schannel-protocol": "unsupported",
+          "schannel-protocol:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 0,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 0,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "schannel-protocol/unsupported",
+      "identity": {
+        "fn": 3,
+        "fp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "classification_accuracy": null,
+        "coverage": 0.0,
+        "false_negative_rate": 1.0,
+        "false_positive_rate": null,
+        "precision": null,
+        "recall": 0.0
+      },
+      "negative_universe": null,
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "schannel-groups": "completed",
+          "schannel-groups:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "schannel-groups/complete",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "schannel-groups": "completed",
+          "schannel-groups:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 2,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "schannel-groups/missed-row",
+      "identity": {
+        "fn": 1,
+        "fp": 0,
+        "tp": 2
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.3333333333333333,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 0.6666666666666666
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "schannel-groups": "completed",
+          "schannel-groups:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "schannel-groups/extra-rows",
+      "identity": {
+        "fn": 0,
+        "fp": 2,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.5,
+        "precision": 0.6,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 1,
+        "tn": 1
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "schannel-groups": "completed",
+          "schannel-groups:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 1
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "schannel-groups/wrong-label",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 0.6666666666666666,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 2,
+        "outcomes": {
+          "schannel-groups": "partial",
+          "schannel-groups:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 1,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "schannel-groups/unclassified-row",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 0.6666666666666666,
+        "coverage": 0.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 2,
+        "outcomes": {
+          "schannel-groups": "denied",
+          "schannel-groups:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 0,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 0,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "schannel-groups/access-denied",
+      "identity": {
+        "fn": 3,
+        "fp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "classification_accuracy": null,
+        "coverage": 0.0,
+        "false_negative_rate": 1.0,
+        "false_positive_rate": null,
+        "precision": null,
+        "recall": 0.0
+      },
+      "negative_universe": null,
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "schannel-groups": "completed",
+          "schannel-groups:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "schannel-groups/identical-duplicate",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "id": "schannel-groups/conflicting-duplicate",
+      "message": "conflicting observed records for schannel-groups/fact-1",
+      "outcome": "expected_rejection"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 2,
+        "outcomes": {
+          "schannel-groups": "completed",
+          "schannel-groups:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 2,
+        "deployment_overclaims": [
+          "schannel-groups/fact-1"
+        ],
+        "mismatched": 1
+      },
+      "id": "schannel-groups/deployment-overclaim",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 0.5,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 1,
+        "outcomes": {
+          "schannel-groups": "unsupported",
+          "schannel-groups:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 0,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 0,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "schannel-groups/unsupported",
+      "identity": {
+        "fn": 3,
+        "fp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "classification_accuracy": null,
+        "coverage": 0.0,
+        "false_negative_rate": 1.0,
+        "false_positive_rate": null,
+        "precision": null,
+        "recall": 0.0
+      },
+      "negative_universe": null,
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "cng-algorithm": "completed",
+          "cng-algorithm:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "cng-algorithm/complete",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "cng-algorithm": "completed",
+          "cng-algorithm:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 2,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "cng-algorithm/missed-row",
+      "identity": {
+        "fn": 1,
+        "fp": 0,
+        "tp": 2
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.3333333333333333,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 0.6666666666666666
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "cng-algorithm": "completed",
+          "cng-algorithm:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "cng-algorithm/extra-rows",
+      "identity": {
+        "fn": 0,
+        "fp": 2,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.5,
+        "precision": 0.6,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 1,
+        "tn": 1
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "cng-algorithm": "completed",
+          "cng-algorithm:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 1
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "cng-algorithm/wrong-label",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 0.6666666666666666,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 2,
+        "outcomes": {
+          "cng-algorithm": "partial",
+          "cng-algorithm:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 1,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "cng-algorithm/unclassified-row",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 0.6666666666666666,
+        "coverage": 0.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 2,
+        "outcomes": {
+          "cng-algorithm": "denied",
+          "cng-algorithm:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 0,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 0,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "cng-algorithm/access-denied",
+      "identity": {
+        "fn": 3,
+        "fp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "classification_accuracy": null,
+        "coverage": 0.0,
+        "false_negative_rate": 1.0,
+        "false_positive_rate": null,
+        "precision": null,
+        "recall": 0.0
+      },
+      "negative_universe": null,
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "cng-algorithm": "completed",
+          "cng-algorithm:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "cng-algorithm/identical-duplicate",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "id": "cng-algorithm/conflicting-duplicate",
+      "message": "conflicting observed records for cng-algorithm/fact-1",
+      "outcome": "expected_rejection"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 2,
+        "outcomes": {
+          "cng-algorithm": "completed",
+          "cng-algorithm:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 2,
+        "deployment_overclaims": [
+          "cng-algorithm/fact-1"
+        ],
+        "mismatched": 1
+      },
+      "id": "cng-algorithm/deployment-overclaim",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 0.5,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 1,
+        "outcomes": {
+          "cng-algorithm": "unsupported",
+          "cng-algorithm:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 0,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 0,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "cng-algorithm/unsupported",
+      "identity": {
+        "fn": 3,
+        "fp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "classification_accuracy": null,
+        "coverage": 0.0,
+        "false_negative_rate": 1.0,
+        "false_positive_rate": null,
+        "precision": null,
+        "recall": 0.0
+      },
+      "negative_universe": null,
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "ca-provider": "completed",
+          "ca-provider:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "ca-provider/complete",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "ca-provider": "completed",
+          "ca-provider:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 2,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "ca-provider/missed-row",
+      "identity": {
+        "fn": 1,
+        "fp": 0,
+        "tp": 2
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.3333333333333333,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 0.6666666666666666
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "ca-provider": "completed",
+          "ca-provider:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "ca-provider/extra-rows",
+      "identity": {
+        "fn": 0,
+        "fp": 2,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.5,
+        "precision": 0.6,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 1,
+        "tn": 1
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "ca-provider": "completed",
+          "ca-provider:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 1
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "ca-provider/wrong-label",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 0.6666666666666666,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 2,
+        "outcomes": {
+          "ca-provider": "partial",
+          "ca-provider:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 1,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "ca-provider/unclassified-row",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 0.6666666666666666,
+        "coverage": 0.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 2,
+        "outcomes": {
+          "ca-provider": "denied",
+          "ca-provider:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 0,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 0,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "ca-provider/access-denied",
+      "identity": {
+        "fn": 3,
+        "fp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "classification_accuracy": null,
+        "coverage": 0.0,
+        "false_negative_rate": 1.0,
+        "false_positive_rate": null,
+        "precision": null,
+        "recall": 0.0
+      },
+      "negative_universe": null,
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "ca-provider": "completed",
+          "ca-provider:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "ca-provider/identical-duplicate",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "id": "ca-provider/conflicting-duplicate",
+      "message": "conflicting observed records for ca-provider/fact-1",
+      "outcome": "expected_rejection"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 2,
+        "outcomes": {
+          "ca-provider": "completed",
+          "ca-provider:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 2,
+        "deployment_overclaims": [
+          "ca-provider/fact-1"
+        ],
+        "mismatched": 1
+      },
+      "id": "ca-provider/deployment-overclaim",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 0.5,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 1,
+        "outcomes": {
+          "ca-provider": "unsupported",
+          "ca-provider:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 0,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 0,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "ca-provider/unsupported",
+      "identity": {
+        "fn": 3,
+        "fp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "classification_accuracy": null,
+        "coverage": 0.0,
+        "false_negative_rate": 1.0,
+        "false_positive_rate": null,
+        "precision": null,
+        "recall": 0.0
+      },
+      "negative_universe": null,
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "runtime-pqc": "completed",
+          "runtime-pqc:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "runtime-pqc/complete",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "runtime-pqc": "completed",
+          "runtime-pqc:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 2,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "runtime-pqc/missed-row",
+      "identity": {
+        "fn": 1,
+        "fp": 0,
+        "tp": 2
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.3333333333333333,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 0.6666666666666666
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "runtime-pqc": "completed",
+          "runtime-pqc:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "runtime-pqc/extra-rows",
+      "identity": {
+        "fn": 0,
+        "fp": 2,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.5,
+        "precision": 0.6,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 1,
+        "tn": 1
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "runtime-pqc": "completed",
+          "runtime-pqc:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 1
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "runtime-pqc/wrong-label",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 0.6666666666666666,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 2,
+        "outcomes": {
+          "runtime-pqc": "partial",
+          "runtime-pqc:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 1,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "runtime-pqc/unclassified-row",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 0.6666666666666666,
+        "coverage": 0.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 2,
+        "outcomes": {
+          "runtime-pqc": "denied",
+          "runtime-pqc:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 0,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 0,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "runtime-pqc/access-denied",
+      "identity": {
+        "fn": 3,
+        "fp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "classification_accuracy": null,
+        "coverage": 0.0,
+        "false_negative_rate": 1.0,
+        "false_positive_rate": null,
+        "precision": null,
+        "recall": 0.0
+      },
+      "negative_universe": null,
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "runtime-pqc": "completed",
+          "runtime-pqc:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "runtime-pqc/identical-duplicate",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "id": "runtime-pqc/conflicting-duplicate",
+      "message": "conflicting observed records for runtime-pqc/fact-1",
+      "outcome": "expected_rejection"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 2,
+        "outcomes": {
+          "runtime-pqc": "completed",
+          "runtime-pqc:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 2,
+        "deployment_overclaims": [
+          "runtime-pqc/fact-1"
+        ],
+        "mismatched": 1
+      },
+      "id": "runtime-pqc/deployment-overclaim",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 0.5,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 1,
+        "outcomes": {
+          "runtime-pqc": "unsupported",
+          "runtime-pqc:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 0,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 0,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "runtime-pqc/unsupported",
+      "identity": {
+        "fn": 3,
+        "fp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "classification_accuracy": null,
+        "coverage": 0.0,
+        "false_negative_rate": 1.0,
+        "false_positive_rate": null,
+        "precision": null,
+        "recall": 0.0
+      },
+      "negative_universe": null,
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "tls-endpoint": "completed",
+          "tls-endpoint:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "tls-endpoint/complete",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "tls-endpoint": "completed",
+          "tls-endpoint:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 2,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "tls-endpoint/missed-row",
+      "identity": {
+        "fn": 1,
+        "fp": 0,
+        "tp": 2
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.3333333333333333,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 0.6666666666666666
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "tls-endpoint": "completed",
+          "tls-endpoint:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "tls-endpoint/extra-rows",
+      "identity": {
+        "fn": 0,
+        "fp": 2,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.5,
+        "precision": 0.6,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 1,
+        "tn": 1
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "tls-endpoint": "completed",
+          "tls-endpoint:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 1
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "tls-endpoint/wrong-label",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 0.6666666666666666,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 2,
+        "outcomes": {
+          "tls-endpoint": "partial",
+          "tls-endpoint:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 1,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "tls-endpoint/unclassified-row",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 0.6666666666666666,
+        "coverage": 0.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 2,
+        "outcomes": {
+          "tls-endpoint": "denied",
+          "tls-endpoint:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 0,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 0,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "tls-endpoint/access-denied",
+      "identity": {
+        "fn": 3,
+        "fp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "classification_accuracy": null,
+        "coverage": 0.0,
+        "false_negative_rate": 1.0,
+        "false_positive_rate": null,
+        "precision": null,
+        "recall": 0.0
+      },
+      "negative_universe": null,
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "tls-endpoint": "completed",
+          "tls-endpoint:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "tls-endpoint/identical-duplicate",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "id": "tls-endpoint/conflicting-duplicate",
+      "message": "conflicting observed records for tls-endpoint/fact-1",
+      "outcome": "expected_rejection"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 2,
+        "outcomes": {
+          "tls-endpoint": "completed",
+          "tls-endpoint:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 2,
+        "deployment_overclaims": [
+          "tls-endpoint/fact-1"
+        ],
+        "mismatched": 1
+      },
+      "id": "tls-endpoint/deployment-overclaim",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 0.5,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 1,
+        "outcomes": {
+          "tls-endpoint": "unsupported",
+          "tls-endpoint:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 0,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 0,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "tls-endpoint/unsupported",
+      "identity": {
+        "fn": 3,
+        "fp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "classification_accuracy": null,
+        "coverage": 0.0,
+        "false_negative_rate": 1.0,
+        "false_positive_rate": null,
+        "precision": null,
+        "recall": 0.0
+      },
+      "negative_universe": null,
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "app-indicators": "completed",
+          "app-indicators:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "app-indicators/complete",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "app-indicators": "completed",
+          "app-indicators:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 2,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "app-indicators/missed-row",
+      "identity": {
+        "fn": 1,
+        "fp": 0,
+        "tp": 2
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.3333333333333333,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 0.6666666666666666
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "app-indicators": "completed",
+          "app-indicators:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "app-indicators/extra-rows",
+      "identity": {
+        "fn": 0,
+        "fp": 2,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.5,
+        "precision": 0.6,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 1,
+        "tn": 1
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "app-indicators": "completed",
+          "app-indicators:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 1
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "app-indicators/wrong-label",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 0.6666666666666666,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 2,
+        "outcomes": {
+          "app-indicators": "partial",
+          "app-indicators:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 1,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "app-indicators/unclassified-row",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 0.6666666666666666,
+        "coverage": 0.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 2,
+        "outcomes": {
+          "app-indicators": "denied",
+          "app-indicators:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 0,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 0,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "app-indicators/access-denied",
+      "identity": {
+        "fn": 3,
+        "fp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "classification_accuracy": null,
+        "coverage": 0.0,
+        "false_negative_rate": 1.0,
+        "false_positive_rate": null,
+        "precision": null,
+        "recall": 0.0
+      },
+      "negative_universe": null,
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "app-indicators": "completed",
+          "app-indicators:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "app-indicators/identical-duplicate",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "id": "app-indicators/conflicting-duplicate",
+      "message": "conflicting observed records for app-indicators/fact-1",
+      "outcome": "expected_rejection"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 2,
+        "outcomes": {
+          "app-indicators": "completed",
+          "app-indicators:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 2,
+        "deployment_overclaims": [
+          "app-indicators/fact-1"
+        ],
+        "mismatched": 1
+      },
+      "id": "app-indicators/deployment-overclaim",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 0.5,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 1,
+        "outcomes": {
+          "app-indicators": "unsupported",
+          "app-indicators:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 0,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 0,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "app-indicators/unsupported",
+      "identity": {
+        "fn": 3,
+        "fp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "classification_accuracy": null,
+        "coverage": 0.0,
+        "false_negative_rate": 1.0,
+        "false_positive_rate": null,
+        "precision": null,
+        "recall": 0.0
+      },
+      "negative_universe": null,
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "ssh-settings": "completed",
+          "ssh-settings:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "ssh-settings/complete",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "ssh-settings": "completed",
+          "ssh-settings:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 2,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "ssh-settings/missed-row",
+      "identity": {
+        "fn": 1,
+        "fp": 0,
+        "tp": 2
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.3333333333333333,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 0.6666666666666666
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "ssh-settings": "completed",
+          "ssh-settings:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "ssh-settings/extra-rows",
+      "identity": {
+        "fn": 0,
+        "fp": 2,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.5,
+        "precision": 0.6,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 1,
+        "tn": 1
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "ssh-settings": "completed",
+          "ssh-settings:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 1
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "ssh-settings/wrong-label",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 0.6666666666666666,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 2,
+        "outcomes": {
+          "ssh-settings": "partial",
+          "ssh-settings:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 1,
+        "correct": 2,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "ssh-settings/unclassified-row",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 0.6666666666666666,
+        "coverage": 0.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 2,
+        "outcomes": {
+          "ssh-settings": "denied",
+          "ssh-settings:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 0,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 0,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "ssh-settings/access-denied",
+      "identity": {
+        "fn": 3,
+        "fp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "classification_accuracy": null,
+        "coverage": 0.0,
+        "false_negative_rate": 1.0,
+        "false_positive_rate": null,
+        "precision": null,
+        "recall": 0.0
+      },
+      "negative_universe": null,
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 1,
+        "outcomes": {
+          "ssh-settings": "completed",
+          "ssh-settings:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 3,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "ssh-settings/identical-duplicate",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "id": "ssh-settings/conflicting-duplicate",
+      "message": "conflicting observed records for ssh-settings/fact-1",
+      "outcome": "expected_rejection"
+    },
+    {
+      "checks": {
+        "completed": 1,
+        "eligible": 2,
+        "outcomes": {
+          "ssh-settings": "completed",
+          "ssh-settings:secondary": "missing"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 3,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 2,
+        "deployment_overclaims": [
+          "ssh-settings/fact-1"
+        ],
+        "mismatched": 1
+      },
+      "id": "ssh-settings/deployment-overclaim",
+      "identity": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "classification_accuracy": 1.0,
+        "coverage": 0.5,
+        "false_negative_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "negative_universe": {
+        "fp": 0,
+        "tn": 2
+      },
+      "outcome": "matched_oracle"
+    },
+    {
+      "checks": {
+        "completed": 0,
+        "eligible": 1,
+        "outcomes": {
+          "ssh-settings": "unsupported",
+          "ssh-settings:secondary": "not_applicable"
+        }
+      },
+      "classification": {
+        "abstained": 0,
+        "correct": 0,
+        "unresolved_reference": 0,
+        "wrong": 0
+      },
+      "evidence": {
+        "agreed": 0,
+        "deployment_overclaims": [],
+        "mismatched": 0
+      },
+      "id": "ssh-settings/unsupported",
+      "identity": {
+        "fn": 3,
+        "fp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "classification_accuracy": null,
+        "coverage": 0.0,
+        "false_negative_rate": 1.0,
+        "false_positive_rate": null,
+        "precision": null,
+        "recall": 0.0
+      },
+      "negative_universe": null,
+      "outcome": "matched_oracle"
+    }
+  ]
+}

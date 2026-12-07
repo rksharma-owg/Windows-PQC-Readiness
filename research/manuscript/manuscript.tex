@@ -1,0 +1,219 @@
+\documentclass{ieeeaccess}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xurl}
+\urlstyle{same}
+\raggedbottom
+% Keep the official layout and omit the class's sample volume on this draft.
+\makeatletter
+\let\pqcTitlePageStyle\ps@titlepage
+\let\pqcHeadingStyle\ps@headings
+\def\pqcDraftFooter{%
+  \def\@oddfoot{\hbox to \textwidth{\footervolfont PRELIMINARY RESEARCH\hfil\thepage}}%
+  \def\@evenfoot{\hbox to \textwidth{\footervolfont\thepage\hfil PRELIMINARY RESEARCH}}}
+\def\ps@titlepage{\pqcTitlePageStyle\pqcDraftFooter}
+\def\ps@headings{\pqcHeadingStyle\pqcDraftFooter}
+\makeatother
+
+\begin{document}
+\history{Preliminary research draft, December 2026.}
+\doi{unassigned}
+\title{An Evidence-Based Framework for Automated Post-Quantum Cryptography Readiness Assessment in Enterprise Windows Environments}
+\author{\uppercase{Rajesh K. Sharma}\authorrefmark{1}}
+\address[1]{Independent Researcher, United States}
+\markboth{Sharma: Evidence-Based Post-Quantum Cryptography Readiness Assessment}{Sharma: Evidence-Based Post-Quantum Cryptography Readiness Assessment}
+
+\begin{abstract}
+Enterprise migration to post-quantum cryptography requires identifying cryptographic mechanisms and determining where they are used. Windows exposes certificate metadata, policy settings, and cryptographic provider interfaces, but each source supports a different conclusion about a system. This preliminary study defines an evidence model for separating stored objects, configuration, platform capability, functional validation, and deployment. We examine a released PowerShell implementation and evaluate certificate discovery against a predefined reference inventory. Release workflow records show that the same thirty test definitions passed on three Windows runner and shell combinations and one Linux runner. Earlier Windows guest runs provide platform smoke-test evidence, and a Windows 11 Arm64 job recorded successful in-memory operations for one post-quantum key-encapsulation parameter set and one signature parameter set. In a separate controlled pilot on three Windows builds, nine scans correctly detected and classified all thirty-six seeded positive observations and produced no detections for thirty-six declared negatives. The observations were repeats of four positive and four negative targets. The collector reported its broader certificate inventory incomplete on every run. Privilege effects, protocol discovery accuracy, and workload deployment remain open.
+\end{abstract}
+
+\begin{keywords}
+Cryptographic discovery, cryptographic inventory, crypto agility, post-quantum cryptography, Windows.
+\end{keywords}
+\maketitle
+\pagestyle{headings}
+
+\section{Introduction}
+A certificate in a Windows trust store establishes that an object was present when the store was read. The same observation does not establish which service selected it, what public-key mechanism protected a connection, or what data would be exposed if the mechanism failed. These distinctions matter when a migration team moves from an inventory to a workload-specific plan.
+
+Shor's result establishes the theoretical basis for quantum attacks on factoring and discrete logarithms \cite{shor}. Mosca links migration timing to both the lifetime of protected information and the time required to replace vulnerable systems \cite{mosca}. This motivates investigating harvest-now, decrypt-later exposure for long-lived confidential data. Signature migration has a different objective, including maintaining trust in signed artifacts and credentials over their relevant lifetimes. The National Institute of Standards and Technology (NIST) standards specify a module-lattice key-encapsulation mechanism (ML-KEM), a module-lattice digital signature algorithm (ML-DSA), and a stateless hash-based digital signature algorithm (SLH-DSA) \cite{fips203,fips204,fips205}. Transition planning depends on deployment context, and NIST transition, key-encapsulation and crypto-agility guidance address different parts of that process \cite{ir8547,sp800227,cryptoagility}.
+
+This study examines whether a Windows host assessment can attach enough provenance to its observations to support a bounded evaluation. The contribution is a Windows-specific implementation, an explicit model for interpreting its observations, and a protocol for testing the model against independent reference configurations. The research reports software verification, scoped runtime validation and a controlled certificate discovery pilot.
+
+\section{Related Work and Research Gap}
+\subsection{Migration and inventory}
+Migration studies address acquisition, dependency management, interoperability and replacement planning. The systematic review by Nather \emph{et al.} summarizes software migration approaches and evidence gaps \cite{nather}. A dependency-oriented enterprise framework uses case studies to connect migration planning to security dependencies \cite{migrationframework}. NIST's National Cybersecurity Center of Excellence (NCCoE) treats discovery and interoperability as separate work areas, and Cybersecurity and Infrastructure Security Agency (CISA) guidance places inventory within a staged readiness and discovery process \cite{nccoeinventory,cisareadiness,cisaautomated}. A cryptographic bill of materials (CBOM) can represent algorithms, certificates, protocols and related assets in a machine-readable inventory \cite{ecma424,hesscbom}. Other work studies cryptographic inventory criteria and detection in compiled applications \cite{schmitt,meijer,rattanavipanon}. When interpretation requires proof that a workload uses an asset, the inventory must be linked to independent binding or runtime evidence.
+
+\subsection{Protocol evidence and Windows evidence}
+The Internet X.509 public-key infrastructure profile has separate fields for the subject public key and certificate signature algorithm \cite{rfc5280}. ML-DSA identifiers in certificates follow an algorithm-specific profile \cite{rfc9881}. In Transport Layer Security (TLS) 1.3, the cipher suite describes record protection and hashing. Key exchange and authentication have distinct handshake fields \cite{rfc9846}. Hybrid terminology and design differ from a particular protocol group specification \cite{rfc9794,rfc9954,rfc10024}. Performance depends on the protocol and deployment setting, as demonstrated by prior TLS benchmarking \cite{pqctlsperf}.
+
+Microsoft documents cryptography and certificate management, Schannel protocol group settings, and prerequisites for Active Directory Certificate Services (AD CS) separately \cite{mscryptography,msschanneltls,msadcs,msadcsml}. The runtime support described in the .NET release documentation represents another dependency \cite{dotnet10}. A build identifier is an input to checking applicability. Cryptography Next Generation (CNG) provider availability \cite{mscng,msbcrypt,mscngga}, a Schannel policy entry, a successful .NET operation and a verified service handshake each support different observations.
+
+\begin{table*}[t]
+\caption{Comparison by documented observation scope. No comparative accuracy measurements were collected.}
+\label{tab:compare}
+\centering
+\begin{tabularx}{\textwidth}{@{}p{0.20\textwidth}XX@{}}
+\toprule
+Approach & Observation or artifact & Relationship to this study \\
+\midrule
+NCCoE migration project \cite{nccoeinventory} & Discovery and interoperability guidance with separate evaluation streams & Provides migration and test context for Windows-specific evidence. \\
+IBM Quantum Safe Explorer \cite{ibmexplorer} & Commercial source analysis and CBOM generation & Source findings can reveal dependencies beyond host-native interfaces. \\
+Anvil \texttt{pqcscan} \cite{pqcscan} & Open-source active probing of documented SSH and TLS endpoint capabilities & Endpoint observations can complement policy inspection to test interoperability. \\
+CycloneDX \cite{ecma424} & Standard representation of components and cryptographic assets & A future export can map verified assets and preserve local provenance. \\
+Windows PQC Readiness v1.0.2 & Bounded Windows-native inventory and policy, optional local runtime or endpoint probes & Evaluates evidence provenance and the limits of conclusions within specified Windows workloads. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+These approaches observe different parts of the same migration problem (Table~\ref{tab:compare}). The gap examined here is the testability of a Windows assessment that can trace each readiness-relevant claim to the source and scope of its evidence. This motivates explicit evidence semantics and a comparative protocol on overlapping observations. The review is narrative and its comparisons are based on documented scope.
+
+\section{Research Questions and Scope}
+\textbf{RQ1.} For independently defined certificate and protocol configuration fixtures, how accurately does the collector recover in-scope records and their role-specific algorithm labels?
+
+\textbf{RQ2.} How do operating-system build, shell and privilege affect the completion of selected checks on a fixed fixture set?
+
+\textbf{RQ3.} Under synthetic cases with inventory, configuration or runtime evidence and no service observations, does the interpretation rule withhold a deployment conclusion? A comparison of human analyst decisions would require a separate study.
+
+The primary scope is public certificate metadata, explicit local Schannel configuration, provider availability and testable runtime operations. Optional endpoints are limited to approved lab services. Platform roles, application indicators and evidence about an explicitly observed service may supplement the core results.
+
+\section{Evidence Model and Architecture}
+\begin{table}[t]
+\caption{Evidence classes, with uncertainty recorded separately.}
+\label{tab:evidence}
+\small
+\begin{tabularx}{\columnwidth}{@{}p{0.24\columnwidth}X@{}}
+\toprule
+Class & Supported claim \\
+\midrule
+Inventory & A selected store contained the recorded object. \\
+Configuration & A policy or setting had the recorded value at collection time. \\
+Capability & An interface exposed an algorithm, or an applicable source documented support. Record measured and documented sources separately. \\
+Functional validation & The specified operation completed for the tested parameter set, runtime and inputs. \\
+Deployment observation & The specified service used the mechanism in an observed transaction. Scope the claim to the measured connection or operation. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+An evidence record should identify the collector, scope, timestamp, collection outcome, object identity when available, algorithm and algorithm role. The five classes in Table~\ref{tab:evidence} describe observation types. Unknown, inaccessible, not applicable and not tested describe collection outcomes and are tracked separately. Direct evidence and inference must remain distinguishable. Positive results from one evidence class never fill a missing observation in another. A validated hybrid group observed on a connection supports a claim about key exchange on that connection. Authentication requires its own evidence about the credential or signature scheme.
+
+\begin{figure}[t]
+\centering
+\small
+\setlength{\fboxsep}{5pt}
+\begin{tabular}{c}
+\fbox{Certificate stores, registry, Windows APIs}\\[-1pt]
+$\downarrow$\\[-1pt]
+\fbox{Bounded host collectors and optional runtime tests}\\[-1pt]
+$\downarrow$\\[-1pt]
+\fbox{Findings with source, scope, stage and status}\\[-1pt]
+$\downarrow$\\[-1pt]
+\fbox{Report and independent reference comparison}
+\end{tabular}
+\caption{Host collection and assessment workflow. An optional endpoint probe supplies separate connection evidence from the assessment client.}
+\label{fig:architecture}
+\end{figure}
+
+\section{Implementation}
+The evaluated software reference is Windows PQC Readiness v1.0.2 (commit \texttt{7ef38cea21e5}). Figure~\ref{fig:architecture} describes the collection flow. The research archive's v0.2 prototype requested ten stores, identified objects by store and thumbprint, and wrote local JSON and CSV. It recorded provider-open results and left operational checks unassessed. The public release uses a different store scope, report schema and provider selection. The experiment uses the pinned release and keeps data from the prototype separate.
+
+The PowerShell entry point runs local collectors, can use an existing remote session when explicitly requested, and reports to the console, JavaScript Object Notation (JSON), comma-separated values (CSV) or offline Hypertext Markup Language (HTML). Basic collection requests four certificate stores, Deep requests six, and each store is capped at 250 reported objects. Algorithms for subject public keys and certificate signatures are recorded separately. The collector reads selected Schannel policy values, uses available native cmdlets, inspects selected local certificate-service indicators and enumerates selected provider and application metadata.
+
+Direct CNG probing covers selected algorithms through a Windows provider. Optional .NET self-tests use in-memory ML-KEM-768 encapsulation and decapsulation, ML-DSA-65 signing and verification, and a SLH-DSA parameter set where supported. The optional OpenSSL endpoint probe observes a connection using the invoking client's path and trust. Its outcomes depend on the offers, responding service and verification. Application checks cover selected service and package indicators. The release has an \texttt{sshd} presence check and omits SSH policy parsing and standardized CBOM export. Host TLS settings also omit application-defined TLS stacks that are independent of Schannel.
+
+The release's weighted evidence coverage is $100W_c/W_e$, where $W_c$ sums the weights of covered controls and $W_e$ sums eligible weights. A warning can count as covered even when a collector reports incomplete evidence. The overall score uses covered weights and is withheld below the default 70\% coverage threshold. Maturity labels and counts are project policy outputs. For example, \texttt{PQC Enabled} can follow from observed configuration, and the reported remaining-dependencies value counts selected findings. The research protocol uses procedural completion and exact-record measures with separate denominators.
+
+\section{Experimental Method}
+\subsection{Windows fixtures and independent reference}
+The full protocol crosses supported server and client builds with available PowerShell runtimes, roles and paired standard-user and administrator runs from restorable snapshots. Fixture families cover RSA and elliptic-curve keys with known signature metadata, store scope and renewed or repeated certificates, explicit Schannel settings, local provider support, restricted collection, unsupported operating systems, protected report output and optional controlled in-memory or connection validation. For each run, capture the edition, build and update revision, operating-system and process architectures, shell and runtime versions, privilege, deployment role, snapshot ID, tool commit and artifact digest, timestamps and immutable fixture manifest.
+
+Construct the Windows reference before comparing tool output. Use public certificate Distinguished Encoding Rules (DER) bytes and an independent certificate reader for expected key and signature labels. Match on store scope and SHA-256 of public DER when the collector exposes that identifier. The v1.0.2 pilot used unique fixture subjects because the released rows omit the public DER digest. Broader exact matching remains an open issue. Independently record protocol settings, supported operations, and endpoint-side observations. Keep reference construction and reconciliation decisions separate from collector output. Capture known absence, attempts denied by privilege, unsupported checks and missing observations as distinct outcomes.
+
+\subsection{Metrics and repeatability}
+Within each stratum, record true positives (TP), false positives (FP) and false negatives (FN) after matching on stable identity. Identical duplicate observations collapse. Conflicting observations are surfaced for adjudication. Precision is $\mathrm{TP}/(\mathrm{TP}+\mathrm{FP})$, recall is $\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})$, and the false-negative rate is $\mathrm{FN}/(\mathrm{TP}+\mathrm{FN})$. Use a false-positive rate only where the fixture specifies a closed universe and true negatives can be enumerated. Report matched-label accuracy and the corresponding number of unknown labels. Undefined ratios are reported as unavailable. Procedural coverage is the number of completed planned checks divided by applicable planned checks. Report partial checks and access failures even where the tool returns other useful evidence.
+
+Repeat scans three times from each unchanged snapshot as a minimum stability check. Compare stable fields and explain any excluded timing or identifier fields. Record wall-clock execution time and peak resident memory for the collector process tree with the measurement method and shell mode. Report per-stratum counts, median and range before deciding whether the number of independent configurations supports interval estimates. Repeated runs of a fixture are paired observations. Comparisons with other tools are restricted to the evidence classes and assets that both tools can observe.
+
+\section{Verified Preliminary Results}
+The public tag and standalone assets for v1.0.2 were checked. Both published payload checksums matched after download. The exact-tag workflow ran thirty test definitions in each of four jobs with zero failures per job. The public workflow includes script analysis, standalone packaging and report smoke tests. A macOS Arm64 rerun using PowerShell 7.6.6 executed the same thirty tests with zero failures and passed the script analyzer. The thirty test definitions include fixture and integration tests and can branch on runtime support.
+
+\begin{table*}[t]
+\caption{Observed executions. Job identifiers and exact source revisions are in the accompanying evidence ledger.}
+\label{tab:pilot}
+\centering
+\begin{tabularx}{\textwidth}{@{}p{0.22\textwidth}p{0.19\textwidth}p{0.23\textwidth}X@{}}
+\toprule
+Environment & Build evidence & Shell & Observation \\
+\midrule
+Server 2016, Desktop and Core & 14393.693 & Windows PowerShell 5.1.14393.693 & Basic and Deep smoke tests on evaluation guests. \\
+Server 2019, Desktop and Core & 17763.3650 & Windows PowerShell 5.1.17763.2931 & Basic and Deep smoke tests on evaluation guests. \\
+Server 2022 hosted & 20348 family & Windows PowerShell 5.1.20348.5773 & Exact-tag test suite and standalone smoke test. \\
+Server 2025 hosted & 26100 family & Windows PowerShell 5.1.26100.33822 and PowerShell 7.6.10 & Exact-tag test suite and standalone smoke test in both shells. \\
+Windows 10 22H2 x64 & 19045.2006 & Windows PowerShell 5.1.19041.1682 & Evaluation guest Basic and Deep smoke tests. \\
+Windows 11 26H2 x64 & 26300.9457 & Windows PowerShell 5.1.26100.9444 & Evaluation guest Basic and Deep smoke tests. \\
+Windows 11 25H2 Arm64 & 26200.9974 & Windows PowerShell 5.1.26100.9974 and PowerShell 7.6.10 & Basic and Deep. PowerShell 7 recorded validated ML-KEM and ML-DSA. The 5.1 checks were not tested. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Table~\ref{tab:pilot} distinguishes tagged executions from earlier workflow revisions. The Windows 11 Arm64 job logged the one-parameter-set operations for ML-KEM and ML-DSA as validated in the PowerShell 7 process, and SLH-DSA as not tested. The test did not involve an installed service or validate public-key infrastructure interoperability. The earlier Windows Server 2022 Core container exercise recorded report exports. Container execution and VM-based Windows observations have different validation scope.
+
+\subsection{Controlled Certificate Discovery Pilot}
+On December 7, 2026, the benchmark ran the checksum-verified v1.0.2 standalone file on three isolated GitHub-hosted Windows environments. Each environment used PowerShell 7.6.10 and .NET 10.0.15 with an administrator token. The fixed manifest defined four present certificates (RSA 2048, RSA 3072, and elliptic-curve P-256 and P-384), and four absent subjects. The harness generated each self-signed certificate in memory and installed only its public DER copy into the executing user's personal store. The fixture manifest declared key and signature object identifiers independently of scanner output. Before each scan, \texttt{certutil} confirmed the present entries by thumbprint and checked the declared absent subjects. The harness included only the eight predeclared subjects from that store in the comparison. It removed fixture certificates and transient scan output on exit.
+
+\begin{table*}[t]
+\caption{Controlled Windows pilot with three repeated scans per environment. Columns TP, FP, FN and TN count repeated fixture observations.}
+\label{tab:ground-truth}
+\centering
+\begin{tabularx}{\textwidth}{@{}l l r r r r r X@{}}
+\toprule
+Environment & OS build & TP & FP & FN & TN & Correct labels & Collector wall time, seconds \\
+\midrule
+Server 2022 x64 & 20348.5870 & 12 & 0 & 0 & 12 & 12/12 & 8.169, 0.552, 0.449 \\
+Server 2025 x64 & 26100.33828 & 12 & 0 & 0 & 12 & 12/12 & 8.160, 0.620, 0.567 \\
+Windows 11 Arm64 & 26200.9974 & 12 & 0 & 0 & 12 & 12/12 & 12.874, 0.795, 0.766 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Precision, recall and matched classification agreement were each 100\% within the eight-target universe on each environment. The false-positive and false-negative rates were both 0\%. All nine planned comparisons completed, and normalized fixture observations agreed across repeated runs within each environment. The collector's broader certificate inventory completeness flag was false on all nine runs. Table~\ref{tab:ground-truth} gives first and subsequent wall times in execution order. Figure~\ref{fig:time} shows longer first-scan times on these runners. The timed interval covers the in-process Basic collector call, including JSON output, and excludes fixture setup, reference queries and output parsing. These sequential runs do not establish general performance. Memory was not measured. The repeated observations share fixture profiles and runner state, and are unsuitable for estimating population confidence intervals.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{windows-timing.pdf}
+\caption{Wall time for the first scan and two subsequent scans on each controlled runner.}
+\label{fig:time}
+\end{figure}
+
+\subsection{Synthetic Evaluation and Research Questions}
+The archive's twelve evaluator unit tests passed on local rerun. The revised normalized evaluator passed ten unit tests and reproduced all 100 designed fixture outcomes, including ten expected duplicate-conflict rejections. Ten deliberate deployment overclaims were detected in those synthetic inputs. These results verify evaluator behavior on the fixtures.
+
+RQ1 has initial evidence for the four certificate profiles in a single user store. Schannel and broader inventory accuracy remain unmeasured. RQ2 remains open because all three hosts used administrator tokens and shared a shell version. RQ3 has synthetic evidence for the interpretation rule. Its effect on analyst decisions remains unmeasured.
+
+\section{Discussion, Limitations and Threats to Validity}
+A host with a classical trust anchor, a policy containing a hybrid group and a passed local cryptographic self-test can legitimately produce all three observations. A migration plan still requires linking those objects and settings to workload owners and understanding data lifetime, compatibility and business impact. Passive and active protocol evidence can further narrow what can be claimed about an observed endpoint. Failure to observe a hybrid group can depend on client settings and connection scope.
+
+Construct validity depends on whether observation types, completion and record identity are defined consistently. Collection limits, provider enumeration, trust store visibility and application-specific libraries can hide assets. Privilege, image servicing and shell version vary across the available engineering runs, and the current observations do not isolate their effects. The Windows pilot matches only unique fixture subjects, and no independent human inventory reviewer assessed the runner artifacts. Comparator documentation is subject to feature and version differences. Varying fixture state and privileges across repeated fresh environments would improve internal validity, while broader deployment claims would need additional environments and independent replication. Published examples should use synthetic data because reports can include certificate subjects, host names and configuration identifiers.
+
+Future work includes a broader controlled Windows corpus, explicit certificate record identity for benchmarking, independently established ground truth with adjudication, comparisons against external collectors, and an interoperable CBOM export that preserves evidence provenance.
+
+\section{Conclusion}
+The assessment separates Windows host observations from claims that require service-specific evidence. Verified engineering runs establish execution on selected platforms and successful in-memory tests for two post-quantum algorithm families on one Windows configuration. The controlled pilot additionally demonstrates accurate matching and classification for four certificate profiles within one scoped store. A larger controlled corpus, a paired privilege design, and service-side evidence would be required to generalize these findings.
+
+\section*{Data and Software Availability}
+The reference software is available under MIT at \url{https://github.com/rksharma-owg/Windows-PQC-Readiness/releases/tag/v1.0.2}. The companion evidence ledger identifies executed revisions and public jobs, and the Windows fixtures and sanitized observations are distributed with the reproducibility package. The pilot harness is in repository commit \texttt{83b8ddd3e969}. The pilot run is available at \url{https://github.com/rksharma-owg/Windows-PQC-Readiness/actions/runs/47870184874}. Synthetic evaluation data are separately labeled. No research deposit identifier has been assigned.
+
+\section*{Acknowledgment and AI Disclosure}
+OpenAI ChatGPT assisted in generating the initial draft, methodology and figure. OpenAI Codex used the initial draft and software evidence to generate and revise manuscript text across all sections, revise the workflow figure and draft companion evaluation and publication materials. Separate Codex reviewer agents provided internal academic, cryptographic, software, experimental and editorial reviews. The named author's review of the revised manuscript and disclosures is pending. \cite{openaiCodex}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\begin{IEEEbiographynophoto}{Rajesh K. Sharma}
+Rajesh K. Sharma is an independent researcher in the United States. This study examines evidence-based assessment of post-quantum cryptography readiness in Windows environments.
+\end{IEEEbiographynophoto}
+\EOD
+\end{document}

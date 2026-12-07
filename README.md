@@ -48,6 +48,10 @@ flowchart LR
   F --> G[Console, HTML, JSON and CSV]
 ```
 
+## Research and reproducibility
+
+The [preliminary manuscript and research artifacts](research/README.md) document the Windows validation evidence, controlled certificate discovery results and reproducible evaluation fixtures for v1.0.2.
+
 ## Supported targets
 
 | Target | Assessment intent |
