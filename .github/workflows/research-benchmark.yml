@@ -1,0 +1,32 @@
+name: Windows research benchmark
+on:
+  push:
+    paths:
+      - 'research/windows/**'
+      - '.github/workflows/research-benchmark.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  certificate-discovery:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025, windows-11-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - shell: pwsh
+        run: |
+          $collector = Join-Path $env:RUNNER_TEMP Test-PQCReadiness.ps1
+          $url = 'https://github.com/rksharma-owg/Windows-PQC-Readiness/releases/download/v1.0.2/Test-PQCReadiness.ps1'
+          Invoke-WebRequest -Uri $url -OutFile $collector -MaximumRetryCount 3 -RetryIntervalSec 5
+          ./research/windows/Measure-CertificateDiscovery.ps1 -Collector $collector -OutputPath result.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: certificate-discovery-${{ matrix.os }}
+          path: result.json
+          if-no-files-found: error
