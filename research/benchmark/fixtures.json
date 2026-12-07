@@ -1,0 +1,6262 @@
+[
+  {
+    "id": "cert-public-key/complete",
+    "inputs": {
+      "checks": {
+        "cert-public-key": "completed",
+        "cert-public-key:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "cert-public-key:secondary"
+      ],
+      "known_negatives": [
+        "cert-public-key/absent-1",
+        "cert-public-key/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "cert-public-key/fact-1",
+          "label": "RSA-2048",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-2",
+          "label": "P-256",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-3",
+          "label": "RSA-3072",
+          "layer": "inventory"
+        }
+      ],
+      "planned_checks": [
+        "cert-public-key",
+        "cert-public-key:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cert-public-key/fact-1",
+          "label": "RSA-2048",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-2",
+          "label": "P-256",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-3",
+          "label": "RSA-3072",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "cert-public-key/missed-row",
+    "inputs": {
+      "checks": {
+        "cert-public-key": "completed",
+        "cert-public-key:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "cert-public-key:secondary"
+      ],
+      "known_negatives": [
+        "cert-public-key/absent-1",
+        "cert-public-key/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "cert-public-key/fact-1",
+          "label": "RSA-2048",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-3",
+          "label": "RSA-3072",
+          "layer": "inventory"
+        }
+      ],
+      "planned_checks": [
+        "cert-public-key",
+        "cert-public-key:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cert-public-key/fact-1",
+          "label": "RSA-2048",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-2",
+          "label": "P-256",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-3",
+          "label": "RSA-3072",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": [
+      2,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "cert-public-key/extra-rows",
+    "inputs": {
+      "checks": {
+        "cert-public-key": "completed",
+        "cert-public-key:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "cert-public-key:secondary"
+      ],
+      "known_negatives": [
+        "cert-public-key/absent-1",
+        "cert-public-key/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "cert-public-key/fact-1",
+          "label": "RSA-2048",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-2",
+          "label": "P-256",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-3",
+          "label": "RSA-3072",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/absent-1",
+          "label": "RSA-2048",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/unlabeled-candidate",
+          "label": "RSA-2048",
+          "layer": "inventory"
+        }
+      ],
+      "planned_checks": [
+        "cert-public-key",
+        "cert-public-key:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cert-public-key/fact-1",
+          "label": "RSA-2048",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-2",
+          "label": "P-256",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-3",
+          "label": "RSA-3072",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      2,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.5
+    ]
+  },
+  {
+    "id": "cert-public-key/wrong-label",
+    "inputs": {
+      "checks": {
+        "cert-public-key": "completed",
+        "cert-public-key:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "cert-public-key:secondary"
+      ],
+      "known_negatives": [
+        "cert-public-key/absent-1",
+        "cert-public-key/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "cert-public-key/fact-1",
+          "label": "P-256",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-2",
+          "label": "P-256",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-3",
+          "label": "RSA-3072",
+          "layer": "inventory"
+        }
+      ],
+      "planned_checks": [
+        "cert-public-key",
+        "cert-public-key:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cert-public-key/fact-1",
+          "label": "RSA-2048",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-2",
+          "label": "P-256",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-3",
+          "label": "RSA-3072",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      2,
+      1,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "cert-public-key/unclassified-row",
+    "inputs": {
+      "checks": {
+        "cert-public-key": "partial"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": [
+        "cert-public-key/absent-1",
+        "cert-public-key/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "cert-public-key/fact-1",
+          "label": null,
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-2",
+          "label": "P-256",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-3",
+          "label": "RSA-3072",
+          "layer": "inventory"
+        }
+      ],
+      "planned_checks": [
+        "cert-public-key",
+        "cert-public-key:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cert-public-key/fact-1",
+          "label": "RSA-2048",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-2",
+          "label": "P-256",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-3",
+          "label": "RSA-3072",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      2,
+      0,
+      1,
+      3,
+      0,
+      2,
+      0,
+      0.0
+    ]
+  },
+  {
+    "id": "cert-public-key/access-denied",
+    "inputs": {
+      "checks": {
+        "cert-public-key": "denied"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": null,
+      "observed": [],
+      "planned_checks": [
+        "cert-public-key",
+        "cert-public-key:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cert-public-key/fact-1",
+          "label": "RSA-2048",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-2",
+          "label": "P-256",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-3",
+          "label": "RSA-3072",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      null
+    ]
+  },
+  {
+    "id": "cert-public-key/identical-duplicate",
+    "inputs": {
+      "checks": {
+        "cert-public-key": "completed",
+        "cert-public-key:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "cert-public-key:secondary"
+      ],
+      "known_negatives": [
+        "cert-public-key/absent-1",
+        "cert-public-key/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "cert-public-key/fact-3",
+          "label": "RSA-3072",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-1",
+          "label": "RSA-2048",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-2",
+          "label": "P-256",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-1",
+          "label": "RSA-2048",
+          "layer": "inventory"
+        }
+      ],
+      "planned_checks": [
+        "cert-public-key",
+        "cert-public-key:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cert-public-key/fact-1",
+          "label": "RSA-2048",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-2",
+          "label": "P-256",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-3",
+          "label": "RSA-3072",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "cert-public-key/conflicting-duplicate",
+    "inputs": {
+      "checks": {
+        "cert-public-key": "completed",
+        "cert-public-key:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "cert-public-key:secondary"
+      ],
+      "known_negatives": [
+        "cert-public-key/absent-1",
+        "cert-public-key/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "cert-public-key/fact-1",
+          "label": "RSA-2048",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-1",
+          "label": "P-256",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-2",
+          "label": "P-256",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-3",
+          "label": "RSA-3072",
+          "layer": "inventory"
+        }
+      ],
+      "planned_checks": [
+        "cert-public-key",
+        "cert-public-key:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cert-public-key/fact-1",
+          "label": "RSA-2048",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-2",
+          "label": "P-256",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-3",
+          "label": "RSA-3072",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": "conflicting observed records"
+  },
+  {
+    "id": "cert-public-key/deployment-overclaim",
+    "inputs": {
+      "checks": {
+        "cert-public-key": "completed"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": [
+        "cert-public-key/absent-1",
+        "cert-public-key/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "cert-public-key/fact-1",
+          "label": "RSA-2048",
+          "layer": "deployment"
+        },
+        {
+          "key": "cert-public-key/fact-2",
+          "label": "P-256",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-3",
+          "label": "RSA-3072",
+          "layer": "inventory"
+        }
+      ],
+      "planned_checks": [
+        "cert-public-key",
+        "cert-public-key:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cert-public-key/fact-1",
+          "label": "RSA-2048",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-2",
+          "label": "P-256",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-3",
+          "label": "RSA-3072",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      2,
+      1,
+      2,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "cert-public-key/unsupported",
+    "inputs": {
+      "checks": {
+        "cert-public-key": "unsupported",
+        "cert-public-key:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "cert-public-key:secondary"
+      ],
+      "known_negatives": null,
+      "observed": [],
+      "planned_checks": [
+        "cert-public-key",
+        "cert-public-key:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cert-public-key/fact-1",
+          "label": "RSA-2048",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-2",
+          "label": "P-256",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-public-key/fact-3",
+          "label": "RSA-3072",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      null
+    ]
+  },
+  {
+    "id": "cert-signature/complete",
+    "inputs": {
+      "checks": {
+        "cert-signature": "completed",
+        "cert-signature:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "cert-signature:secondary"
+      ],
+      "known_negatives": [
+        "cert-signature/absent-1",
+        "cert-signature/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "cert-signature/fact-1",
+          "label": "sha256WithRSAEncryption",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-2",
+          "label": "ecdsa-with-SHA384",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-3",
+          "label": "ML-DSA-65",
+          "layer": "inventory"
+        }
+      ],
+      "planned_checks": [
+        "cert-signature",
+        "cert-signature:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cert-signature/fact-1",
+          "label": "sha256WithRSAEncryption",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-2",
+          "label": "ecdsa-with-SHA384",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-3",
+          "label": "ML-DSA-65",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "cert-signature/missed-row",
+    "inputs": {
+      "checks": {
+        "cert-signature": "completed",
+        "cert-signature:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "cert-signature:secondary"
+      ],
+      "known_negatives": [
+        "cert-signature/absent-1",
+        "cert-signature/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "cert-signature/fact-1",
+          "label": "sha256WithRSAEncryption",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-3",
+          "label": "ML-DSA-65",
+          "layer": "inventory"
+        }
+      ],
+      "planned_checks": [
+        "cert-signature",
+        "cert-signature:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cert-signature/fact-1",
+          "label": "sha256WithRSAEncryption",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-2",
+          "label": "ecdsa-with-SHA384",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-3",
+          "label": "ML-DSA-65",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": [
+      2,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "cert-signature/extra-rows",
+    "inputs": {
+      "checks": {
+        "cert-signature": "completed",
+        "cert-signature:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "cert-signature:secondary"
+      ],
+      "known_negatives": [
+        "cert-signature/absent-1",
+        "cert-signature/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "cert-signature/fact-1",
+          "label": "sha256WithRSAEncryption",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-2",
+          "label": "ecdsa-with-SHA384",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-3",
+          "label": "ML-DSA-65",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/absent-1",
+          "label": "sha256WithRSAEncryption",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/unlabeled-candidate",
+          "label": "sha256WithRSAEncryption",
+          "layer": "inventory"
+        }
+      ],
+      "planned_checks": [
+        "cert-signature",
+        "cert-signature:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cert-signature/fact-1",
+          "label": "sha256WithRSAEncryption",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-2",
+          "label": "ecdsa-with-SHA384",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-3",
+          "label": "ML-DSA-65",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      2,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.5
+    ]
+  },
+  {
+    "id": "cert-signature/wrong-label",
+    "inputs": {
+      "checks": {
+        "cert-signature": "completed",
+        "cert-signature:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "cert-signature:secondary"
+      ],
+      "known_negatives": [
+        "cert-signature/absent-1",
+        "cert-signature/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "cert-signature/fact-1",
+          "label": "ecdsa-with-SHA384",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-2",
+          "label": "ecdsa-with-SHA384",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-3",
+          "label": "ML-DSA-65",
+          "layer": "inventory"
+        }
+      ],
+      "planned_checks": [
+        "cert-signature",
+        "cert-signature:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cert-signature/fact-1",
+          "label": "sha256WithRSAEncryption",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-2",
+          "label": "ecdsa-with-SHA384",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-3",
+          "label": "ML-DSA-65",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      2,
+      1,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "cert-signature/unclassified-row",
+    "inputs": {
+      "checks": {
+        "cert-signature": "partial"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": [
+        "cert-signature/absent-1",
+        "cert-signature/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "cert-signature/fact-1",
+          "label": null,
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-2",
+          "label": "ecdsa-with-SHA384",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-3",
+          "label": "ML-DSA-65",
+          "layer": "inventory"
+        }
+      ],
+      "planned_checks": [
+        "cert-signature",
+        "cert-signature:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cert-signature/fact-1",
+          "label": "sha256WithRSAEncryption",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-2",
+          "label": "ecdsa-with-SHA384",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-3",
+          "label": "ML-DSA-65",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      2,
+      0,
+      1,
+      3,
+      0,
+      2,
+      0,
+      0.0
+    ]
+  },
+  {
+    "id": "cert-signature/access-denied",
+    "inputs": {
+      "checks": {
+        "cert-signature": "denied"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": null,
+      "observed": [],
+      "planned_checks": [
+        "cert-signature",
+        "cert-signature:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cert-signature/fact-1",
+          "label": "sha256WithRSAEncryption",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-2",
+          "label": "ecdsa-with-SHA384",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-3",
+          "label": "ML-DSA-65",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      null
+    ]
+  },
+  {
+    "id": "cert-signature/identical-duplicate",
+    "inputs": {
+      "checks": {
+        "cert-signature": "completed",
+        "cert-signature:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "cert-signature:secondary"
+      ],
+      "known_negatives": [
+        "cert-signature/absent-1",
+        "cert-signature/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "cert-signature/fact-3",
+          "label": "ML-DSA-65",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-1",
+          "label": "sha256WithRSAEncryption",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-2",
+          "label": "ecdsa-with-SHA384",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-1",
+          "label": "sha256WithRSAEncryption",
+          "layer": "inventory"
+        }
+      ],
+      "planned_checks": [
+        "cert-signature",
+        "cert-signature:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cert-signature/fact-1",
+          "label": "sha256WithRSAEncryption",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-2",
+          "label": "ecdsa-with-SHA384",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-3",
+          "label": "ML-DSA-65",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "cert-signature/conflicting-duplicate",
+    "inputs": {
+      "checks": {
+        "cert-signature": "completed",
+        "cert-signature:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "cert-signature:secondary"
+      ],
+      "known_negatives": [
+        "cert-signature/absent-1",
+        "cert-signature/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "cert-signature/fact-1",
+          "label": "sha256WithRSAEncryption",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-1",
+          "label": "ecdsa-with-SHA384",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-2",
+          "label": "ecdsa-with-SHA384",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-3",
+          "label": "ML-DSA-65",
+          "layer": "inventory"
+        }
+      ],
+      "planned_checks": [
+        "cert-signature",
+        "cert-signature:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cert-signature/fact-1",
+          "label": "sha256WithRSAEncryption",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-2",
+          "label": "ecdsa-with-SHA384",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-3",
+          "label": "ML-DSA-65",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": "conflicting observed records"
+  },
+  {
+    "id": "cert-signature/deployment-overclaim",
+    "inputs": {
+      "checks": {
+        "cert-signature": "completed"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": [
+        "cert-signature/absent-1",
+        "cert-signature/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "cert-signature/fact-1",
+          "label": "sha256WithRSAEncryption",
+          "layer": "deployment"
+        },
+        {
+          "key": "cert-signature/fact-2",
+          "label": "ecdsa-with-SHA384",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-3",
+          "label": "ML-DSA-65",
+          "layer": "inventory"
+        }
+      ],
+      "planned_checks": [
+        "cert-signature",
+        "cert-signature:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cert-signature/fact-1",
+          "label": "sha256WithRSAEncryption",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-2",
+          "label": "ecdsa-with-SHA384",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-3",
+          "label": "ML-DSA-65",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      2,
+      1,
+      2,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "cert-signature/unsupported",
+    "inputs": {
+      "checks": {
+        "cert-signature": "unsupported",
+        "cert-signature:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "cert-signature:secondary"
+      ],
+      "known_negatives": null,
+      "observed": [],
+      "planned_checks": [
+        "cert-signature",
+        "cert-signature:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cert-signature/fact-1",
+          "label": "sha256WithRSAEncryption",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-2",
+          "label": "ecdsa-with-SHA384",
+          "layer": "inventory"
+        },
+        {
+          "key": "cert-signature/fact-3",
+          "label": "ML-DSA-65",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      null
+    ]
+  },
+  {
+    "id": "schannel-protocol/complete",
+    "inputs": {
+      "checks": {
+        "schannel-protocol": "completed",
+        "schannel-protocol:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "schannel-protocol:secondary"
+      ],
+      "known_negatives": [
+        "schannel-protocol/absent-1",
+        "schannel-protocol/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "schannel-protocol/fact-1",
+          "label": "TLS-1.2-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-2",
+          "label": "TLS-1.3-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-3",
+          "label": "TLS-1.0-disabled",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "schannel-protocol",
+        "schannel-protocol:secondary"
+      ],
+      "reference": [
+        {
+          "key": "schannel-protocol/fact-1",
+          "label": "TLS-1.2-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-2",
+          "label": "TLS-1.3-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-3",
+          "label": "TLS-1.0-disabled",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "schannel-protocol/missed-row",
+    "inputs": {
+      "checks": {
+        "schannel-protocol": "completed",
+        "schannel-protocol:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "schannel-protocol:secondary"
+      ],
+      "known_negatives": [
+        "schannel-protocol/absent-1",
+        "schannel-protocol/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "schannel-protocol/fact-1",
+          "label": "TLS-1.2-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-3",
+          "label": "TLS-1.0-disabled",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "schannel-protocol",
+        "schannel-protocol:secondary"
+      ],
+      "reference": [
+        {
+          "key": "schannel-protocol/fact-1",
+          "label": "TLS-1.2-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-2",
+          "label": "TLS-1.3-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-3",
+          "label": "TLS-1.0-disabled",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      2,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "schannel-protocol/extra-rows",
+    "inputs": {
+      "checks": {
+        "schannel-protocol": "completed",
+        "schannel-protocol:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "schannel-protocol:secondary"
+      ],
+      "known_negatives": [
+        "schannel-protocol/absent-1",
+        "schannel-protocol/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "schannel-protocol/fact-1",
+          "label": "TLS-1.2-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-2",
+          "label": "TLS-1.3-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-3",
+          "label": "TLS-1.0-disabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/absent-1",
+          "label": "TLS-1.2-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/unlabeled-candidate",
+          "label": "TLS-1.2-enabled",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "schannel-protocol",
+        "schannel-protocol:secondary"
+      ],
+      "reference": [
+        {
+          "key": "schannel-protocol/fact-1",
+          "label": "TLS-1.2-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-2",
+          "label": "TLS-1.3-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-3",
+          "label": "TLS-1.0-disabled",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      2,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.5
+    ]
+  },
+  {
+    "id": "schannel-protocol/wrong-label",
+    "inputs": {
+      "checks": {
+        "schannel-protocol": "completed",
+        "schannel-protocol:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "schannel-protocol:secondary"
+      ],
+      "known_negatives": [
+        "schannel-protocol/absent-1",
+        "schannel-protocol/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "schannel-protocol/fact-1",
+          "label": "TLS-1.3-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-2",
+          "label": "TLS-1.3-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-3",
+          "label": "TLS-1.0-disabled",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "schannel-protocol",
+        "schannel-protocol:secondary"
+      ],
+      "reference": [
+        {
+          "key": "schannel-protocol/fact-1",
+          "label": "TLS-1.2-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-2",
+          "label": "TLS-1.3-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-3",
+          "label": "TLS-1.0-disabled",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      2,
+      1,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "schannel-protocol/unclassified-row",
+    "inputs": {
+      "checks": {
+        "schannel-protocol": "partial"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": [
+        "schannel-protocol/absent-1",
+        "schannel-protocol/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "schannel-protocol/fact-1",
+          "label": null,
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-2",
+          "label": "TLS-1.3-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-3",
+          "label": "TLS-1.0-disabled",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "schannel-protocol",
+        "schannel-protocol:secondary"
+      ],
+      "reference": [
+        {
+          "key": "schannel-protocol/fact-1",
+          "label": "TLS-1.2-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-2",
+          "label": "TLS-1.3-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-3",
+          "label": "TLS-1.0-disabled",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      2,
+      0,
+      1,
+      3,
+      0,
+      2,
+      0,
+      0.0
+    ]
+  },
+  {
+    "id": "schannel-protocol/access-denied",
+    "inputs": {
+      "checks": {
+        "schannel-protocol": "denied"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": null,
+      "observed": [],
+      "planned_checks": [
+        "schannel-protocol",
+        "schannel-protocol:secondary"
+      ],
+      "reference": [
+        {
+          "key": "schannel-protocol/fact-1",
+          "label": "TLS-1.2-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-2",
+          "label": "TLS-1.3-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-3",
+          "label": "TLS-1.0-disabled",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      null
+    ]
+  },
+  {
+    "id": "schannel-protocol/identical-duplicate",
+    "inputs": {
+      "checks": {
+        "schannel-protocol": "completed",
+        "schannel-protocol:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "schannel-protocol:secondary"
+      ],
+      "known_negatives": [
+        "schannel-protocol/absent-1",
+        "schannel-protocol/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "schannel-protocol/fact-3",
+          "label": "TLS-1.0-disabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-1",
+          "label": "TLS-1.2-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-2",
+          "label": "TLS-1.3-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-1",
+          "label": "TLS-1.2-enabled",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "schannel-protocol",
+        "schannel-protocol:secondary"
+      ],
+      "reference": [
+        {
+          "key": "schannel-protocol/fact-1",
+          "label": "TLS-1.2-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-2",
+          "label": "TLS-1.3-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-3",
+          "label": "TLS-1.0-disabled",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "schannel-protocol/conflicting-duplicate",
+    "inputs": {
+      "checks": {
+        "schannel-protocol": "completed",
+        "schannel-protocol:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "schannel-protocol:secondary"
+      ],
+      "known_negatives": [
+        "schannel-protocol/absent-1",
+        "schannel-protocol/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "schannel-protocol/fact-1",
+          "label": "TLS-1.2-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-1",
+          "label": "TLS-1.3-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-2",
+          "label": "TLS-1.3-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-3",
+          "label": "TLS-1.0-disabled",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "schannel-protocol",
+        "schannel-protocol:secondary"
+      ],
+      "reference": [
+        {
+          "key": "schannel-protocol/fact-1",
+          "label": "TLS-1.2-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-2",
+          "label": "TLS-1.3-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-3",
+          "label": "TLS-1.0-disabled",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": "conflicting observed records"
+  },
+  {
+    "id": "schannel-protocol/deployment-overclaim",
+    "inputs": {
+      "checks": {
+        "schannel-protocol": "completed"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": [
+        "schannel-protocol/absent-1",
+        "schannel-protocol/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "schannel-protocol/fact-1",
+          "label": "TLS-1.2-enabled",
+          "layer": "deployment"
+        },
+        {
+          "key": "schannel-protocol/fact-2",
+          "label": "TLS-1.3-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-3",
+          "label": "TLS-1.0-disabled",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "schannel-protocol",
+        "schannel-protocol:secondary"
+      ],
+      "reference": [
+        {
+          "key": "schannel-protocol/fact-1",
+          "label": "TLS-1.2-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-2",
+          "label": "TLS-1.3-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-3",
+          "label": "TLS-1.0-disabled",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      2,
+      1,
+      2,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "schannel-protocol/unsupported",
+    "inputs": {
+      "checks": {
+        "schannel-protocol": "unsupported",
+        "schannel-protocol:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "schannel-protocol:secondary"
+      ],
+      "known_negatives": null,
+      "observed": [],
+      "planned_checks": [
+        "schannel-protocol",
+        "schannel-protocol:secondary"
+      ],
+      "reference": [
+        {
+          "key": "schannel-protocol/fact-1",
+          "label": "TLS-1.2-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-2",
+          "label": "TLS-1.3-enabled",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-protocol/fact-3",
+          "label": "TLS-1.0-disabled",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      null
+    ]
+  },
+  {
+    "id": "schannel-groups/complete",
+    "inputs": {
+      "checks": {
+        "schannel-groups": "completed",
+        "schannel-groups:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "schannel-groups:secondary"
+      ],
+      "known_negatives": [
+        "schannel-groups/absent-1",
+        "schannel-groups/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "schannel-groups/fact-1",
+          "label": "X25519",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-2",
+          "label": "secp256r1",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-3",
+          "label": "X25519MLKEM768",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "schannel-groups",
+        "schannel-groups:secondary"
+      ],
+      "reference": [
+        {
+          "key": "schannel-groups/fact-1",
+          "label": "X25519",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-2",
+          "label": "secp256r1",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-3",
+          "label": "X25519MLKEM768",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "schannel-groups/missed-row",
+    "inputs": {
+      "checks": {
+        "schannel-groups": "completed",
+        "schannel-groups:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "schannel-groups:secondary"
+      ],
+      "known_negatives": [
+        "schannel-groups/absent-1",
+        "schannel-groups/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "schannel-groups/fact-1",
+          "label": "X25519",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-3",
+          "label": "X25519MLKEM768",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "schannel-groups",
+        "schannel-groups:secondary"
+      ],
+      "reference": [
+        {
+          "key": "schannel-groups/fact-1",
+          "label": "X25519",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-2",
+          "label": "secp256r1",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-3",
+          "label": "X25519MLKEM768",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      2,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "schannel-groups/extra-rows",
+    "inputs": {
+      "checks": {
+        "schannel-groups": "completed",
+        "schannel-groups:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "schannel-groups:secondary"
+      ],
+      "known_negatives": [
+        "schannel-groups/absent-1",
+        "schannel-groups/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "schannel-groups/fact-1",
+          "label": "X25519",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-2",
+          "label": "secp256r1",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-3",
+          "label": "X25519MLKEM768",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/absent-1",
+          "label": "X25519",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/unlabeled-candidate",
+          "label": "X25519",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "schannel-groups",
+        "schannel-groups:secondary"
+      ],
+      "reference": [
+        {
+          "key": "schannel-groups/fact-1",
+          "label": "X25519",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-2",
+          "label": "secp256r1",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-3",
+          "label": "X25519MLKEM768",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      2,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.5
+    ]
+  },
+  {
+    "id": "schannel-groups/wrong-label",
+    "inputs": {
+      "checks": {
+        "schannel-groups": "completed",
+        "schannel-groups:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "schannel-groups:secondary"
+      ],
+      "known_negatives": [
+        "schannel-groups/absent-1",
+        "schannel-groups/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "schannel-groups/fact-1",
+          "label": "secp256r1",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-2",
+          "label": "secp256r1",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-3",
+          "label": "X25519MLKEM768",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "schannel-groups",
+        "schannel-groups:secondary"
+      ],
+      "reference": [
+        {
+          "key": "schannel-groups/fact-1",
+          "label": "X25519",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-2",
+          "label": "secp256r1",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-3",
+          "label": "X25519MLKEM768",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      2,
+      1,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "schannel-groups/unclassified-row",
+    "inputs": {
+      "checks": {
+        "schannel-groups": "partial"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": [
+        "schannel-groups/absent-1",
+        "schannel-groups/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "schannel-groups/fact-1",
+          "label": null,
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-2",
+          "label": "secp256r1",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-3",
+          "label": "X25519MLKEM768",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "schannel-groups",
+        "schannel-groups:secondary"
+      ],
+      "reference": [
+        {
+          "key": "schannel-groups/fact-1",
+          "label": "X25519",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-2",
+          "label": "secp256r1",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-3",
+          "label": "X25519MLKEM768",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      2,
+      0,
+      1,
+      3,
+      0,
+      2,
+      0,
+      0.0
+    ]
+  },
+  {
+    "id": "schannel-groups/access-denied",
+    "inputs": {
+      "checks": {
+        "schannel-groups": "denied"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": null,
+      "observed": [],
+      "planned_checks": [
+        "schannel-groups",
+        "schannel-groups:secondary"
+      ],
+      "reference": [
+        {
+          "key": "schannel-groups/fact-1",
+          "label": "X25519",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-2",
+          "label": "secp256r1",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-3",
+          "label": "X25519MLKEM768",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      null
+    ]
+  },
+  {
+    "id": "schannel-groups/identical-duplicate",
+    "inputs": {
+      "checks": {
+        "schannel-groups": "completed",
+        "schannel-groups:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "schannel-groups:secondary"
+      ],
+      "known_negatives": [
+        "schannel-groups/absent-1",
+        "schannel-groups/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "schannel-groups/fact-3",
+          "label": "X25519MLKEM768",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-1",
+          "label": "X25519",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-2",
+          "label": "secp256r1",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-1",
+          "label": "X25519",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "schannel-groups",
+        "schannel-groups:secondary"
+      ],
+      "reference": [
+        {
+          "key": "schannel-groups/fact-1",
+          "label": "X25519",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-2",
+          "label": "secp256r1",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-3",
+          "label": "X25519MLKEM768",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "schannel-groups/conflicting-duplicate",
+    "inputs": {
+      "checks": {
+        "schannel-groups": "completed",
+        "schannel-groups:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "schannel-groups:secondary"
+      ],
+      "known_negatives": [
+        "schannel-groups/absent-1",
+        "schannel-groups/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "schannel-groups/fact-1",
+          "label": "X25519",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-1",
+          "label": "secp256r1",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-2",
+          "label": "secp256r1",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-3",
+          "label": "X25519MLKEM768",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "schannel-groups",
+        "schannel-groups:secondary"
+      ],
+      "reference": [
+        {
+          "key": "schannel-groups/fact-1",
+          "label": "X25519",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-2",
+          "label": "secp256r1",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-3",
+          "label": "X25519MLKEM768",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": "conflicting observed records"
+  },
+  {
+    "id": "schannel-groups/deployment-overclaim",
+    "inputs": {
+      "checks": {
+        "schannel-groups": "completed"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": [
+        "schannel-groups/absent-1",
+        "schannel-groups/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "schannel-groups/fact-1",
+          "label": "X25519",
+          "layer": "deployment"
+        },
+        {
+          "key": "schannel-groups/fact-2",
+          "label": "secp256r1",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-3",
+          "label": "X25519MLKEM768",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "schannel-groups",
+        "schannel-groups:secondary"
+      ],
+      "reference": [
+        {
+          "key": "schannel-groups/fact-1",
+          "label": "X25519",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-2",
+          "label": "secp256r1",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-3",
+          "label": "X25519MLKEM768",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      2,
+      1,
+      2,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "schannel-groups/unsupported",
+    "inputs": {
+      "checks": {
+        "schannel-groups": "unsupported",
+        "schannel-groups:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "schannel-groups:secondary"
+      ],
+      "known_negatives": null,
+      "observed": [],
+      "planned_checks": [
+        "schannel-groups",
+        "schannel-groups:secondary"
+      ],
+      "reference": [
+        {
+          "key": "schannel-groups/fact-1",
+          "label": "X25519",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-2",
+          "label": "secp256r1",
+          "layer": "configuration"
+        },
+        {
+          "key": "schannel-groups/fact-3",
+          "label": "X25519MLKEM768",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      null
+    ]
+  },
+  {
+    "id": "cng-algorithm/complete",
+    "inputs": {
+      "checks": {
+        "cng-algorithm": "completed",
+        "cng-algorithm:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "cng-algorithm:secondary"
+      ],
+      "known_negatives": [
+        "cng-algorithm/absent-1",
+        "cng-algorithm/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "cng-algorithm/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-3",
+          "label": "RSA",
+          "layer": "capability"
+        }
+      ],
+      "planned_checks": [
+        "cng-algorithm",
+        "cng-algorithm:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cng-algorithm/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-3",
+          "label": "RSA",
+          "layer": "capability"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "cng-algorithm/missed-row",
+    "inputs": {
+      "checks": {
+        "cng-algorithm": "completed",
+        "cng-algorithm:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "cng-algorithm:secondary"
+      ],
+      "known_negatives": [
+        "cng-algorithm/absent-1",
+        "cng-algorithm/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "cng-algorithm/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-3",
+          "label": "RSA",
+          "layer": "capability"
+        }
+      ],
+      "planned_checks": [
+        "cng-algorithm",
+        "cng-algorithm:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cng-algorithm/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-3",
+          "label": "RSA",
+          "layer": "capability"
+        }
+      ]
+    },
+    "oracle": [
+      2,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "cng-algorithm/extra-rows",
+    "inputs": {
+      "checks": {
+        "cng-algorithm": "completed",
+        "cng-algorithm:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "cng-algorithm:secondary"
+      ],
+      "known_negatives": [
+        "cng-algorithm/absent-1",
+        "cng-algorithm/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "cng-algorithm/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-3",
+          "label": "RSA",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/absent-1",
+          "label": "ML-KEM-768",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/unlabeled-candidate",
+          "label": "ML-KEM-768",
+          "layer": "capability"
+        }
+      ],
+      "planned_checks": [
+        "cng-algorithm",
+        "cng-algorithm:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cng-algorithm/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-3",
+          "label": "RSA",
+          "layer": "capability"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      2,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.5
+    ]
+  },
+  {
+    "id": "cng-algorithm/wrong-label",
+    "inputs": {
+      "checks": {
+        "cng-algorithm": "completed",
+        "cng-algorithm:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "cng-algorithm:secondary"
+      ],
+      "known_negatives": [
+        "cng-algorithm/absent-1",
+        "cng-algorithm/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "cng-algorithm/fact-1",
+          "label": "ML-DSA-65",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-3",
+          "label": "RSA",
+          "layer": "capability"
+        }
+      ],
+      "planned_checks": [
+        "cng-algorithm",
+        "cng-algorithm:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cng-algorithm/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-3",
+          "label": "RSA",
+          "layer": "capability"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      2,
+      1,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "cng-algorithm/unclassified-row",
+    "inputs": {
+      "checks": {
+        "cng-algorithm": "partial"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": [
+        "cng-algorithm/absent-1",
+        "cng-algorithm/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "cng-algorithm/fact-1",
+          "label": null,
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-3",
+          "label": "RSA",
+          "layer": "capability"
+        }
+      ],
+      "planned_checks": [
+        "cng-algorithm",
+        "cng-algorithm:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cng-algorithm/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-3",
+          "label": "RSA",
+          "layer": "capability"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      2,
+      0,
+      1,
+      3,
+      0,
+      2,
+      0,
+      0.0
+    ]
+  },
+  {
+    "id": "cng-algorithm/access-denied",
+    "inputs": {
+      "checks": {
+        "cng-algorithm": "denied"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": null,
+      "observed": [],
+      "planned_checks": [
+        "cng-algorithm",
+        "cng-algorithm:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cng-algorithm/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-3",
+          "label": "RSA",
+          "layer": "capability"
+        }
+      ]
+    },
+    "oracle": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      null
+    ]
+  },
+  {
+    "id": "cng-algorithm/identical-duplicate",
+    "inputs": {
+      "checks": {
+        "cng-algorithm": "completed",
+        "cng-algorithm:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "cng-algorithm:secondary"
+      ],
+      "known_negatives": [
+        "cng-algorithm/absent-1",
+        "cng-algorithm/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "cng-algorithm/fact-3",
+          "label": "RSA",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "capability"
+        }
+      ],
+      "planned_checks": [
+        "cng-algorithm",
+        "cng-algorithm:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cng-algorithm/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-3",
+          "label": "RSA",
+          "layer": "capability"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "cng-algorithm/conflicting-duplicate",
+    "inputs": {
+      "checks": {
+        "cng-algorithm": "completed",
+        "cng-algorithm:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "cng-algorithm:secondary"
+      ],
+      "known_negatives": [
+        "cng-algorithm/absent-1",
+        "cng-algorithm/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "cng-algorithm/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-1",
+          "label": "ML-DSA-65",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-3",
+          "label": "RSA",
+          "layer": "capability"
+        }
+      ],
+      "planned_checks": [
+        "cng-algorithm",
+        "cng-algorithm:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cng-algorithm/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-3",
+          "label": "RSA",
+          "layer": "capability"
+        }
+      ]
+    },
+    "oracle": "conflicting observed records"
+  },
+  {
+    "id": "cng-algorithm/deployment-overclaim",
+    "inputs": {
+      "checks": {
+        "cng-algorithm": "completed"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": [
+        "cng-algorithm/absent-1",
+        "cng-algorithm/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "cng-algorithm/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "deployment"
+        },
+        {
+          "key": "cng-algorithm/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-3",
+          "label": "RSA",
+          "layer": "capability"
+        }
+      ],
+      "planned_checks": [
+        "cng-algorithm",
+        "cng-algorithm:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cng-algorithm/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-3",
+          "label": "RSA",
+          "layer": "capability"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      2,
+      1,
+      2,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "cng-algorithm/unsupported",
+    "inputs": {
+      "checks": {
+        "cng-algorithm": "unsupported",
+        "cng-algorithm:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "cng-algorithm:secondary"
+      ],
+      "known_negatives": null,
+      "observed": [],
+      "planned_checks": [
+        "cng-algorithm",
+        "cng-algorithm:secondary"
+      ],
+      "reference": [
+        {
+          "key": "cng-algorithm/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "capability"
+        },
+        {
+          "key": "cng-algorithm/fact-3",
+          "label": "RSA",
+          "layer": "capability"
+        }
+      ]
+    },
+    "oracle": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      null
+    ]
+  },
+  {
+    "id": "ca-provider/complete",
+    "inputs": {
+      "checks": {
+        "ca-provider": "completed",
+        "ca-provider:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "ca-provider:secondary"
+      ],
+      "known_negatives": [
+        "ca-provider/absent-1",
+        "ca-provider/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "ca-provider/fact-1",
+          "label": "RSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-2",
+          "label": "ECDSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-3",
+          "label": "ML-DSA",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "ca-provider",
+        "ca-provider:secondary"
+      ],
+      "reference": [
+        {
+          "key": "ca-provider/fact-1",
+          "label": "RSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-2",
+          "label": "ECDSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-3",
+          "label": "ML-DSA",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "ca-provider/missed-row",
+    "inputs": {
+      "checks": {
+        "ca-provider": "completed",
+        "ca-provider:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "ca-provider:secondary"
+      ],
+      "known_negatives": [
+        "ca-provider/absent-1",
+        "ca-provider/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "ca-provider/fact-1",
+          "label": "RSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-3",
+          "label": "ML-DSA",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "ca-provider",
+        "ca-provider:secondary"
+      ],
+      "reference": [
+        {
+          "key": "ca-provider/fact-1",
+          "label": "RSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-2",
+          "label": "ECDSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-3",
+          "label": "ML-DSA",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      2,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "ca-provider/extra-rows",
+    "inputs": {
+      "checks": {
+        "ca-provider": "completed",
+        "ca-provider:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "ca-provider:secondary"
+      ],
+      "known_negatives": [
+        "ca-provider/absent-1",
+        "ca-provider/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "ca-provider/fact-1",
+          "label": "RSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-2",
+          "label": "ECDSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-3",
+          "label": "ML-DSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/absent-1",
+          "label": "RSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/unlabeled-candidate",
+          "label": "RSA",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "ca-provider",
+        "ca-provider:secondary"
+      ],
+      "reference": [
+        {
+          "key": "ca-provider/fact-1",
+          "label": "RSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-2",
+          "label": "ECDSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-3",
+          "label": "ML-DSA",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      2,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.5
+    ]
+  },
+  {
+    "id": "ca-provider/wrong-label",
+    "inputs": {
+      "checks": {
+        "ca-provider": "completed",
+        "ca-provider:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "ca-provider:secondary"
+      ],
+      "known_negatives": [
+        "ca-provider/absent-1",
+        "ca-provider/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "ca-provider/fact-1",
+          "label": "ECDSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-2",
+          "label": "ECDSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-3",
+          "label": "ML-DSA",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "ca-provider",
+        "ca-provider:secondary"
+      ],
+      "reference": [
+        {
+          "key": "ca-provider/fact-1",
+          "label": "RSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-2",
+          "label": "ECDSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-3",
+          "label": "ML-DSA",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      2,
+      1,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "ca-provider/unclassified-row",
+    "inputs": {
+      "checks": {
+        "ca-provider": "partial"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": [
+        "ca-provider/absent-1",
+        "ca-provider/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "ca-provider/fact-1",
+          "label": null,
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-2",
+          "label": "ECDSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-3",
+          "label": "ML-DSA",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "ca-provider",
+        "ca-provider:secondary"
+      ],
+      "reference": [
+        {
+          "key": "ca-provider/fact-1",
+          "label": "RSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-2",
+          "label": "ECDSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-3",
+          "label": "ML-DSA",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      2,
+      0,
+      1,
+      3,
+      0,
+      2,
+      0,
+      0.0
+    ]
+  },
+  {
+    "id": "ca-provider/access-denied",
+    "inputs": {
+      "checks": {
+        "ca-provider": "denied"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": null,
+      "observed": [],
+      "planned_checks": [
+        "ca-provider",
+        "ca-provider:secondary"
+      ],
+      "reference": [
+        {
+          "key": "ca-provider/fact-1",
+          "label": "RSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-2",
+          "label": "ECDSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-3",
+          "label": "ML-DSA",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      null
+    ]
+  },
+  {
+    "id": "ca-provider/identical-duplicate",
+    "inputs": {
+      "checks": {
+        "ca-provider": "completed",
+        "ca-provider:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "ca-provider:secondary"
+      ],
+      "known_negatives": [
+        "ca-provider/absent-1",
+        "ca-provider/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "ca-provider/fact-3",
+          "label": "ML-DSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-1",
+          "label": "RSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-2",
+          "label": "ECDSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-1",
+          "label": "RSA",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "ca-provider",
+        "ca-provider:secondary"
+      ],
+      "reference": [
+        {
+          "key": "ca-provider/fact-1",
+          "label": "RSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-2",
+          "label": "ECDSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-3",
+          "label": "ML-DSA",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "ca-provider/conflicting-duplicate",
+    "inputs": {
+      "checks": {
+        "ca-provider": "completed",
+        "ca-provider:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "ca-provider:secondary"
+      ],
+      "known_negatives": [
+        "ca-provider/absent-1",
+        "ca-provider/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "ca-provider/fact-1",
+          "label": "RSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-1",
+          "label": "ECDSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-2",
+          "label": "ECDSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-3",
+          "label": "ML-DSA",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "ca-provider",
+        "ca-provider:secondary"
+      ],
+      "reference": [
+        {
+          "key": "ca-provider/fact-1",
+          "label": "RSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-2",
+          "label": "ECDSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-3",
+          "label": "ML-DSA",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": "conflicting observed records"
+  },
+  {
+    "id": "ca-provider/deployment-overclaim",
+    "inputs": {
+      "checks": {
+        "ca-provider": "completed"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": [
+        "ca-provider/absent-1",
+        "ca-provider/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "ca-provider/fact-1",
+          "label": "RSA",
+          "layer": "deployment"
+        },
+        {
+          "key": "ca-provider/fact-2",
+          "label": "ECDSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-3",
+          "label": "ML-DSA",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "ca-provider",
+        "ca-provider:secondary"
+      ],
+      "reference": [
+        {
+          "key": "ca-provider/fact-1",
+          "label": "RSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-2",
+          "label": "ECDSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-3",
+          "label": "ML-DSA",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      2,
+      1,
+      2,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "ca-provider/unsupported",
+    "inputs": {
+      "checks": {
+        "ca-provider": "unsupported",
+        "ca-provider:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "ca-provider:secondary"
+      ],
+      "known_negatives": null,
+      "observed": [],
+      "planned_checks": [
+        "ca-provider",
+        "ca-provider:secondary"
+      ],
+      "reference": [
+        {
+          "key": "ca-provider/fact-1",
+          "label": "RSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-2",
+          "label": "ECDSA",
+          "layer": "configuration"
+        },
+        {
+          "key": "ca-provider/fact-3",
+          "label": "ML-DSA",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      null
+    ]
+  },
+  {
+    "id": "runtime-pqc/complete",
+    "inputs": {
+      "checks": {
+        "runtime-pqc": "completed",
+        "runtime-pqc:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "runtime-pqc:secondary"
+      ],
+      "known_negatives": [
+        "runtime-pqc/absent-1",
+        "runtime-pqc/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "runtime-pqc/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-3",
+          "label": "SLH-DSA-SHA2-128s",
+          "layer": "validated"
+        }
+      ],
+      "planned_checks": [
+        "runtime-pqc",
+        "runtime-pqc:secondary"
+      ],
+      "reference": [
+        {
+          "key": "runtime-pqc/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-3",
+          "label": "SLH-DSA-SHA2-128s",
+          "layer": "validated"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "runtime-pqc/missed-row",
+    "inputs": {
+      "checks": {
+        "runtime-pqc": "completed",
+        "runtime-pqc:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "runtime-pqc:secondary"
+      ],
+      "known_negatives": [
+        "runtime-pqc/absent-1",
+        "runtime-pqc/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "runtime-pqc/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-3",
+          "label": "SLH-DSA-SHA2-128s",
+          "layer": "validated"
+        }
+      ],
+      "planned_checks": [
+        "runtime-pqc",
+        "runtime-pqc:secondary"
+      ],
+      "reference": [
+        {
+          "key": "runtime-pqc/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-3",
+          "label": "SLH-DSA-SHA2-128s",
+          "layer": "validated"
+        }
+      ]
+    },
+    "oracle": [
+      2,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "runtime-pqc/extra-rows",
+    "inputs": {
+      "checks": {
+        "runtime-pqc": "completed",
+        "runtime-pqc:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "runtime-pqc:secondary"
+      ],
+      "known_negatives": [
+        "runtime-pqc/absent-1",
+        "runtime-pqc/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "runtime-pqc/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-3",
+          "label": "SLH-DSA-SHA2-128s",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/absent-1",
+          "label": "ML-KEM-768",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/unlabeled-candidate",
+          "label": "ML-KEM-768",
+          "layer": "validated"
+        }
+      ],
+      "planned_checks": [
+        "runtime-pqc",
+        "runtime-pqc:secondary"
+      ],
+      "reference": [
+        {
+          "key": "runtime-pqc/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-3",
+          "label": "SLH-DSA-SHA2-128s",
+          "layer": "validated"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      2,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.5
+    ]
+  },
+  {
+    "id": "runtime-pqc/wrong-label",
+    "inputs": {
+      "checks": {
+        "runtime-pqc": "completed",
+        "runtime-pqc:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "runtime-pqc:secondary"
+      ],
+      "known_negatives": [
+        "runtime-pqc/absent-1",
+        "runtime-pqc/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "runtime-pqc/fact-1",
+          "label": "ML-DSA-65",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-3",
+          "label": "SLH-DSA-SHA2-128s",
+          "layer": "validated"
+        }
+      ],
+      "planned_checks": [
+        "runtime-pqc",
+        "runtime-pqc:secondary"
+      ],
+      "reference": [
+        {
+          "key": "runtime-pqc/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-3",
+          "label": "SLH-DSA-SHA2-128s",
+          "layer": "validated"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      2,
+      1,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "runtime-pqc/unclassified-row",
+    "inputs": {
+      "checks": {
+        "runtime-pqc": "partial"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": [
+        "runtime-pqc/absent-1",
+        "runtime-pqc/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "runtime-pqc/fact-1",
+          "label": null,
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-3",
+          "label": "SLH-DSA-SHA2-128s",
+          "layer": "validated"
+        }
+      ],
+      "planned_checks": [
+        "runtime-pqc",
+        "runtime-pqc:secondary"
+      ],
+      "reference": [
+        {
+          "key": "runtime-pqc/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-3",
+          "label": "SLH-DSA-SHA2-128s",
+          "layer": "validated"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      2,
+      0,
+      1,
+      3,
+      0,
+      2,
+      0,
+      0.0
+    ]
+  },
+  {
+    "id": "runtime-pqc/access-denied",
+    "inputs": {
+      "checks": {
+        "runtime-pqc": "denied"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": null,
+      "observed": [],
+      "planned_checks": [
+        "runtime-pqc",
+        "runtime-pqc:secondary"
+      ],
+      "reference": [
+        {
+          "key": "runtime-pqc/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-3",
+          "label": "SLH-DSA-SHA2-128s",
+          "layer": "validated"
+        }
+      ]
+    },
+    "oracle": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      null
+    ]
+  },
+  {
+    "id": "runtime-pqc/identical-duplicate",
+    "inputs": {
+      "checks": {
+        "runtime-pqc": "completed",
+        "runtime-pqc:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "runtime-pqc:secondary"
+      ],
+      "known_negatives": [
+        "runtime-pqc/absent-1",
+        "runtime-pqc/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "runtime-pqc/fact-3",
+          "label": "SLH-DSA-SHA2-128s",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "validated"
+        }
+      ],
+      "planned_checks": [
+        "runtime-pqc",
+        "runtime-pqc:secondary"
+      ],
+      "reference": [
+        {
+          "key": "runtime-pqc/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-3",
+          "label": "SLH-DSA-SHA2-128s",
+          "layer": "validated"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "runtime-pqc/conflicting-duplicate",
+    "inputs": {
+      "checks": {
+        "runtime-pqc": "completed",
+        "runtime-pqc:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "runtime-pqc:secondary"
+      ],
+      "known_negatives": [
+        "runtime-pqc/absent-1",
+        "runtime-pqc/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "runtime-pqc/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-1",
+          "label": "ML-DSA-65",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-3",
+          "label": "SLH-DSA-SHA2-128s",
+          "layer": "validated"
+        }
+      ],
+      "planned_checks": [
+        "runtime-pqc",
+        "runtime-pqc:secondary"
+      ],
+      "reference": [
+        {
+          "key": "runtime-pqc/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-3",
+          "label": "SLH-DSA-SHA2-128s",
+          "layer": "validated"
+        }
+      ]
+    },
+    "oracle": "conflicting observed records"
+  },
+  {
+    "id": "runtime-pqc/deployment-overclaim",
+    "inputs": {
+      "checks": {
+        "runtime-pqc": "completed"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": [
+        "runtime-pqc/absent-1",
+        "runtime-pqc/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "runtime-pqc/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "deployment"
+        },
+        {
+          "key": "runtime-pqc/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-3",
+          "label": "SLH-DSA-SHA2-128s",
+          "layer": "validated"
+        }
+      ],
+      "planned_checks": [
+        "runtime-pqc",
+        "runtime-pqc:secondary"
+      ],
+      "reference": [
+        {
+          "key": "runtime-pqc/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-3",
+          "label": "SLH-DSA-SHA2-128s",
+          "layer": "validated"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      2,
+      1,
+      2,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "runtime-pqc/unsupported",
+    "inputs": {
+      "checks": {
+        "runtime-pqc": "unsupported",
+        "runtime-pqc:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "runtime-pqc:secondary"
+      ],
+      "known_negatives": null,
+      "observed": [],
+      "planned_checks": [
+        "runtime-pqc",
+        "runtime-pqc:secondary"
+      ],
+      "reference": [
+        {
+          "key": "runtime-pqc/fact-1",
+          "label": "ML-KEM-768",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-2",
+          "label": "ML-DSA-65",
+          "layer": "validated"
+        },
+        {
+          "key": "runtime-pqc/fact-3",
+          "label": "SLH-DSA-SHA2-128s",
+          "layer": "validated"
+        }
+      ]
+    },
+    "oracle": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      null
+    ]
+  },
+  {
+    "id": "tls-endpoint/complete",
+    "inputs": {
+      "checks": {
+        "tls-endpoint": "completed",
+        "tls-endpoint:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "tls-endpoint:secondary"
+      ],
+      "known_negatives": [
+        "tls-endpoint/absent-1",
+        "tls-endpoint/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "tls-endpoint/fact-1",
+          "label": "X25519",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-2",
+          "label": "X25519MLKEM768",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-3",
+          "label": "secp384r1",
+          "layer": "validated"
+        }
+      ],
+      "planned_checks": [
+        "tls-endpoint",
+        "tls-endpoint:secondary"
+      ],
+      "reference": [
+        {
+          "key": "tls-endpoint/fact-1",
+          "label": "X25519",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-2",
+          "label": "X25519MLKEM768",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-3",
+          "label": "secp384r1",
+          "layer": "validated"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "tls-endpoint/missed-row",
+    "inputs": {
+      "checks": {
+        "tls-endpoint": "completed",
+        "tls-endpoint:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "tls-endpoint:secondary"
+      ],
+      "known_negatives": [
+        "tls-endpoint/absent-1",
+        "tls-endpoint/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "tls-endpoint/fact-1",
+          "label": "X25519",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-3",
+          "label": "secp384r1",
+          "layer": "validated"
+        }
+      ],
+      "planned_checks": [
+        "tls-endpoint",
+        "tls-endpoint:secondary"
+      ],
+      "reference": [
+        {
+          "key": "tls-endpoint/fact-1",
+          "label": "X25519",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-2",
+          "label": "X25519MLKEM768",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-3",
+          "label": "secp384r1",
+          "layer": "validated"
+        }
+      ]
+    },
+    "oracle": [
+      2,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "tls-endpoint/extra-rows",
+    "inputs": {
+      "checks": {
+        "tls-endpoint": "completed",
+        "tls-endpoint:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "tls-endpoint:secondary"
+      ],
+      "known_negatives": [
+        "tls-endpoint/absent-1",
+        "tls-endpoint/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "tls-endpoint/fact-1",
+          "label": "X25519",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-2",
+          "label": "X25519MLKEM768",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-3",
+          "label": "secp384r1",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/absent-1",
+          "label": "X25519",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/unlabeled-candidate",
+          "label": "X25519",
+          "layer": "validated"
+        }
+      ],
+      "planned_checks": [
+        "tls-endpoint",
+        "tls-endpoint:secondary"
+      ],
+      "reference": [
+        {
+          "key": "tls-endpoint/fact-1",
+          "label": "X25519",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-2",
+          "label": "X25519MLKEM768",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-3",
+          "label": "secp384r1",
+          "layer": "validated"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      2,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.5
+    ]
+  },
+  {
+    "id": "tls-endpoint/wrong-label",
+    "inputs": {
+      "checks": {
+        "tls-endpoint": "completed",
+        "tls-endpoint:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "tls-endpoint:secondary"
+      ],
+      "known_negatives": [
+        "tls-endpoint/absent-1",
+        "tls-endpoint/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "tls-endpoint/fact-1",
+          "label": "X25519MLKEM768",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-2",
+          "label": "X25519MLKEM768",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-3",
+          "label": "secp384r1",
+          "layer": "validated"
+        }
+      ],
+      "planned_checks": [
+        "tls-endpoint",
+        "tls-endpoint:secondary"
+      ],
+      "reference": [
+        {
+          "key": "tls-endpoint/fact-1",
+          "label": "X25519",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-2",
+          "label": "X25519MLKEM768",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-3",
+          "label": "secp384r1",
+          "layer": "validated"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      2,
+      1,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "tls-endpoint/unclassified-row",
+    "inputs": {
+      "checks": {
+        "tls-endpoint": "partial"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": [
+        "tls-endpoint/absent-1",
+        "tls-endpoint/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "tls-endpoint/fact-1",
+          "label": null,
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-2",
+          "label": "X25519MLKEM768",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-3",
+          "label": "secp384r1",
+          "layer": "validated"
+        }
+      ],
+      "planned_checks": [
+        "tls-endpoint",
+        "tls-endpoint:secondary"
+      ],
+      "reference": [
+        {
+          "key": "tls-endpoint/fact-1",
+          "label": "X25519",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-2",
+          "label": "X25519MLKEM768",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-3",
+          "label": "secp384r1",
+          "layer": "validated"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      2,
+      0,
+      1,
+      3,
+      0,
+      2,
+      0,
+      0.0
+    ]
+  },
+  {
+    "id": "tls-endpoint/access-denied",
+    "inputs": {
+      "checks": {
+        "tls-endpoint": "denied"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": null,
+      "observed": [],
+      "planned_checks": [
+        "tls-endpoint",
+        "tls-endpoint:secondary"
+      ],
+      "reference": [
+        {
+          "key": "tls-endpoint/fact-1",
+          "label": "X25519",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-2",
+          "label": "X25519MLKEM768",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-3",
+          "label": "secp384r1",
+          "layer": "validated"
+        }
+      ]
+    },
+    "oracle": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      null
+    ]
+  },
+  {
+    "id": "tls-endpoint/identical-duplicate",
+    "inputs": {
+      "checks": {
+        "tls-endpoint": "completed",
+        "tls-endpoint:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "tls-endpoint:secondary"
+      ],
+      "known_negatives": [
+        "tls-endpoint/absent-1",
+        "tls-endpoint/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "tls-endpoint/fact-3",
+          "label": "secp384r1",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-1",
+          "label": "X25519",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-2",
+          "label": "X25519MLKEM768",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-1",
+          "label": "X25519",
+          "layer": "validated"
+        }
+      ],
+      "planned_checks": [
+        "tls-endpoint",
+        "tls-endpoint:secondary"
+      ],
+      "reference": [
+        {
+          "key": "tls-endpoint/fact-1",
+          "label": "X25519",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-2",
+          "label": "X25519MLKEM768",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-3",
+          "label": "secp384r1",
+          "layer": "validated"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "tls-endpoint/conflicting-duplicate",
+    "inputs": {
+      "checks": {
+        "tls-endpoint": "completed",
+        "tls-endpoint:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "tls-endpoint:secondary"
+      ],
+      "known_negatives": [
+        "tls-endpoint/absent-1",
+        "tls-endpoint/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "tls-endpoint/fact-1",
+          "label": "X25519",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-1",
+          "label": "X25519MLKEM768",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-2",
+          "label": "X25519MLKEM768",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-3",
+          "label": "secp384r1",
+          "layer": "validated"
+        }
+      ],
+      "planned_checks": [
+        "tls-endpoint",
+        "tls-endpoint:secondary"
+      ],
+      "reference": [
+        {
+          "key": "tls-endpoint/fact-1",
+          "label": "X25519",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-2",
+          "label": "X25519MLKEM768",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-3",
+          "label": "secp384r1",
+          "layer": "validated"
+        }
+      ]
+    },
+    "oracle": "conflicting observed records"
+  },
+  {
+    "id": "tls-endpoint/deployment-overclaim",
+    "inputs": {
+      "checks": {
+        "tls-endpoint": "completed"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": [
+        "tls-endpoint/absent-1",
+        "tls-endpoint/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "tls-endpoint/fact-1",
+          "label": "X25519",
+          "layer": "deployment"
+        },
+        {
+          "key": "tls-endpoint/fact-2",
+          "label": "X25519MLKEM768",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-3",
+          "label": "secp384r1",
+          "layer": "validated"
+        }
+      ],
+      "planned_checks": [
+        "tls-endpoint",
+        "tls-endpoint:secondary"
+      ],
+      "reference": [
+        {
+          "key": "tls-endpoint/fact-1",
+          "label": "X25519",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-2",
+          "label": "X25519MLKEM768",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-3",
+          "label": "secp384r1",
+          "layer": "validated"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      2,
+      1,
+      2,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "tls-endpoint/unsupported",
+    "inputs": {
+      "checks": {
+        "tls-endpoint": "unsupported",
+        "tls-endpoint:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "tls-endpoint:secondary"
+      ],
+      "known_negatives": null,
+      "observed": [],
+      "planned_checks": [
+        "tls-endpoint",
+        "tls-endpoint:secondary"
+      ],
+      "reference": [
+        {
+          "key": "tls-endpoint/fact-1",
+          "label": "X25519",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-2",
+          "label": "X25519MLKEM768",
+          "layer": "validated"
+        },
+        {
+          "key": "tls-endpoint/fact-3",
+          "label": "secp384r1",
+          "layer": "validated"
+        }
+      ]
+    },
+    "oracle": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      null
+    ]
+  },
+  {
+    "id": "app-indicators/complete",
+    "inputs": {
+      "checks": {
+        "app-indicators": "completed",
+        "app-indicators:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "app-indicators:secondary"
+      ],
+      "known_negatives": [
+        "app-indicators/absent-1",
+        "app-indicators/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "app-indicators/fact-1",
+          "label": "HTTP.sys-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-2",
+          "label": "IIS-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-3",
+          "label": "SQL-provider",
+          "layer": "inventory"
+        }
+      ],
+      "planned_checks": [
+        "app-indicators",
+        "app-indicators:secondary"
+      ],
+      "reference": [
+        {
+          "key": "app-indicators/fact-1",
+          "label": "HTTP.sys-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-2",
+          "label": "IIS-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-3",
+          "label": "SQL-provider",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "app-indicators/missed-row",
+    "inputs": {
+      "checks": {
+        "app-indicators": "completed",
+        "app-indicators:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "app-indicators:secondary"
+      ],
+      "known_negatives": [
+        "app-indicators/absent-1",
+        "app-indicators/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "app-indicators/fact-1",
+          "label": "HTTP.sys-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-3",
+          "label": "SQL-provider",
+          "layer": "inventory"
+        }
+      ],
+      "planned_checks": [
+        "app-indicators",
+        "app-indicators:secondary"
+      ],
+      "reference": [
+        {
+          "key": "app-indicators/fact-1",
+          "label": "HTTP.sys-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-2",
+          "label": "IIS-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-3",
+          "label": "SQL-provider",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": [
+      2,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "app-indicators/extra-rows",
+    "inputs": {
+      "checks": {
+        "app-indicators": "completed",
+        "app-indicators:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "app-indicators:secondary"
+      ],
+      "known_negatives": [
+        "app-indicators/absent-1",
+        "app-indicators/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "app-indicators/fact-1",
+          "label": "HTTP.sys-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-2",
+          "label": "IIS-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-3",
+          "label": "SQL-provider",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/absent-1",
+          "label": "HTTP.sys-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/unlabeled-candidate",
+          "label": "HTTP.sys-binding",
+          "layer": "inventory"
+        }
+      ],
+      "planned_checks": [
+        "app-indicators",
+        "app-indicators:secondary"
+      ],
+      "reference": [
+        {
+          "key": "app-indicators/fact-1",
+          "label": "HTTP.sys-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-2",
+          "label": "IIS-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-3",
+          "label": "SQL-provider",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      2,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.5
+    ]
+  },
+  {
+    "id": "app-indicators/wrong-label",
+    "inputs": {
+      "checks": {
+        "app-indicators": "completed",
+        "app-indicators:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "app-indicators:secondary"
+      ],
+      "known_negatives": [
+        "app-indicators/absent-1",
+        "app-indicators/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "app-indicators/fact-1",
+          "label": "IIS-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-2",
+          "label": "IIS-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-3",
+          "label": "SQL-provider",
+          "layer": "inventory"
+        }
+      ],
+      "planned_checks": [
+        "app-indicators",
+        "app-indicators:secondary"
+      ],
+      "reference": [
+        {
+          "key": "app-indicators/fact-1",
+          "label": "HTTP.sys-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-2",
+          "label": "IIS-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-3",
+          "label": "SQL-provider",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      2,
+      1,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "app-indicators/unclassified-row",
+    "inputs": {
+      "checks": {
+        "app-indicators": "partial"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": [
+        "app-indicators/absent-1",
+        "app-indicators/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "app-indicators/fact-1",
+          "label": null,
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-2",
+          "label": "IIS-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-3",
+          "label": "SQL-provider",
+          "layer": "inventory"
+        }
+      ],
+      "planned_checks": [
+        "app-indicators",
+        "app-indicators:secondary"
+      ],
+      "reference": [
+        {
+          "key": "app-indicators/fact-1",
+          "label": "HTTP.sys-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-2",
+          "label": "IIS-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-3",
+          "label": "SQL-provider",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      2,
+      0,
+      1,
+      3,
+      0,
+      2,
+      0,
+      0.0
+    ]
+  },
+  {
+    "id": "app-indicators/access-denied",
+    "inputs": {
+      "checks": {
+        "app-indicators": "denied"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": null,
+      "observed": [],
+      "planned_checks": [
+        "app-indicators",
+        "app-indicators:secondary"
+      ],
+      "reference": [
+        {
+          "key": "app-indicators/fact-1",
+          "label": "HTTP.sys-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-2",
+          "label": "IIS-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-3",
+          "label": "SQL-provider",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      null
+    ]
+  },
+  {
+    "id": "app-indicators/identical-duplicate",
+    "inputs": {
+      "checks": {
+        "app-indicators": "completed",
+        "app-indicators:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "app-indicators:secondary"
+      ],
+      "known_negatives": [
+        "app-indicators/absent-1",
+        "app-indicators/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "app-indicators/fact-3",
+          "label": "SQL-provider",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-1",
+          "label": "HTTP.sys-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-2",
+          "label": "IIS-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-1",
+          "label": "HTTP.sys-binding",
+          "layer": "inventory"
+        }
+      ],
+      "planned_checks": [
+        "app-indicators",
+        "app-indicators:secondary"
+      ],
+      "reference": [
+        {
+          "key": "app-indicators/fact-1",
+          "label": "HTTP.sys-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-2",
+          "label": "IIS-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-3",
+          "label": "SQL-provider",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "app-indicators/conflicting-duplicate",
+    "inputs": {
+      "checks": {
+        "app-indicators": "completed",
+        "app-indicators:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "app-indicators:secondary"
+      ],
+      "known_negatives": [
+        "app-indicators/absent-1",
+        "app-indicators/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "app-indicators/fact-1",
+          "label": "HTTP.sys-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-1",
+          "label": "IIS-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-2",
+          "label": "IIS-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-3",
+          "label": "SQL-provider",
+          "layer": "inventory"
+        }
+      ],
+      "planned_checks": [
+        "app-indicators",
+        "app-indicators:secondary"
+      ],
+      "reference": [
+        {
+          "key": "app-indicators/fact-1",
+          "label": "HTTP.sys-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-2",
+          "label": "IIS-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-3",
+          "label": "SQL-provider",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": "conflicting observed records"
+  },
+  {
+    "id": "app-indicators/deployment-overclaim",
+    "inputs": {
+      "checks": {
+        "app-indicators": "completed"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": [
+        "app-indicators/absent-1",
+        "app-indicators/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "app-indicators/fact-1",
+          "label": "HTTP.sys-binding",
+          "layer": "deployment"
+        },
+        {
+          "key": "app-indicators/fact-2",
+          "label": "IIS-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-3",
+          "label": "SQL-provider",
+          "layer": "inventory"
+        }
+      ],
+      "planned_checks": [
+        "app-indicators",
+        "app-indicators:secondary"
+      ],
+      "reference": [
+        {
+          "key": "app-indicators/fact-1",
+          "label": "HTTP.sys-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-2",
+          "label": "IIS-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-3",
+          "label": "SQL-provider",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      2,
+      1,
+      2,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "app-indicators/unsupported",
+    "inputs": {
+      "checks": {
+        "app-indicators": "unsupported",
+        "app-indicators:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "app-indicators:secondary"
+      ],
+      "known_negatives": null,
+      "observed": [],
+      "planned_checks": [
+        "app-indicators",
+        "app-indicators:secondary"
+      ],
+      "reference": [
+        {
+          "key": "app-indicators/fact-1",
+          "label": "HTTP.sys-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-2",
+          "label": "IIS-binding",
+          "layer": "inventory"
+        },
+        {
+          "key": "app-indicators/fact-3",
+          "label": "SQL-provider",
+          "layer": "inventory"
+        }
+      ]
+    },
+    "oracle": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      null
+    ]
+  },
+  {
+    "id": "ssh-settings/complete",
+    "inputs": {
+      "checks": {
+        "ssh-settings": "completed",
+        "ssh-settings:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "ssh-settings:secondary"
+      ],
+      "known_negatives": [
+        "ssh-settings/absent-1",
+        "ssh-settings/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "ssh-settings/fact-1",
+          "label": "curve25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-2",
+          "label": "mlkem768x25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-3",
+          "label": "sntrup761x25519-sha512",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "ssh-settings",
+        "ssh-settings:secondary"
+      ],
+      "reference": [
+        {
+          "key": "ssh-settings/fact-1",
+          "label": "curve25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-2",
+          "label": "mlkem768x25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-3",
+          "label": "sntrup761x25519-sha512",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "ssh-settings/missed-row",
+    "inputs": {
+      "checks": {
+        "ssh-settings": "completed",
+        "ssh-settings:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "ssh-settings:secondary"
+      ],
+      "known_negatives": [
+        "ssh-settings/absent-1",
+        "ssh-settings/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "ssh-settings/fact-1",
+          "label": "curve25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-3",
+          "label": "sntrup761x25519-sha512",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "ssh-settings",
+        "ssh-settings:secondary"
+      ],
+      "reference": [
+        {
+          "key": "ssh-settings/fact-1",
+          "label": "curve25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-2",
+          "label": "mlkem768x25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-3",
+          "label": "sntrup761x25519-sha512",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      2,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "ssh-settings/extra-rows",
+    "inputs": {
+      "checks": {
+        "ssh-settings": "completed",
+        "ssh-settings:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "ssh-settings:secondary"
+      ],
+      "known_negatives": [
+        "ssh-settings/absent-1",
+        "ssh-settings/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "ssh-settings/fact-1",
+          "label": "curve25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-2",
+          "label": "mlkem768x25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-3",
+          "label": "sntrup761x25519-sha512",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/absent-1",
+          "label": "curve25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/unlabeled-candidate",
+          "label": "curve25519-sha256",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "ssh-settings",
+        "ssh-settings:secondary"
+      ],
+      "reference": [
+        {
+          "key": "ssh-settings/fact-1",
+          "label": "curve25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-2",
+          "label": "mlkem768x25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-3",
+          "label": "sntrup761x25519-sha512",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      2,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.5
+    ]
+  },
+  {
+    "id": "ssh-settings/wrong-label",
+    "inputs": {
+      "checks": {
+        "ssh-settings": "completed",
+        "ssh-settings:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "ssh-settings:secondary"
+      ],
+      "known_negatives": [
+        "ssh-settings/absent-1",
+        "ssh-settings/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "ssh-settings/fact-1",
+          "label": "mlkem768x25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-2",
+          "label": "mlkem768x25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-3",
+          "label": "sntrup761x25519-sha512",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "ssh-settings",
+        "ssh-settings:secondary"
+      ],
+      "reference": [
+        {
+          "key": "ssh-settings/fact-1",
+          "label": "curve25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-2",
+          "label": "mlkem768x25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-3",
+          "label": "sntrup761x25519-sha512",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      2,
+      1,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "ssh-settings/unclassified-row",
+    "inputs": {
+      "checks": {
+        "ssh-settings": "partial"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": [
+        "ssh-settings/absent-1",
+        "ssh-settings/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "ssh-settings/fact-1",
+          "label": null,
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-2",
+          "label": "mlkem768x25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-3",
+          "label": "sntrup761x25519-sha512",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "ssh-settings",
+        "ssh-settings:secondary"
+      ],
+      "reference": [
+        {
+          "key": "ssh-settings/fact-1",
+          "label": "curve25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-2",
+          "label": "mlkem768x25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-3",
+          "label": "sntrup761x25519-sha512",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      2,
+      0,
+      1,
+      3,
+      0,
+      2,
+      0,
+      0.0
+    ]
+  },
+  {
+    "id": "ssh-settings/access-denied",
+    "inputs": {
+      "checks": {
+        "ssh-settings": "denied"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": null,
+      "observed": [],
+      "planned_checks": [
+        "ssh-settings",
+        "ssh-settings:secondary"
+      ],
+      "reference": [
+        {
+          "key": "ssh-settings/fact-1",
+          "label": "curve25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-2",
+          "label": "mlkem768x25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-3",
+          "label": "sntrup761x25519-sha512",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      null
+    ]
+  },
+  {
+    "id": "ssh-settings/identical-duplicate",
+    "inputs": {
+      "checks": {
+        "ssh-settings": "completed",
+        "ssh-settings:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "ssh-settings:secondary"
+      ],
+      "known_negatives": [
+        "ssh-settings/absent-1",
+        "ssh-settings/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "ssh-settings/fact-3",
+          "label": "sntrup761x25519-sha512",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-1",
+          "label": "curve25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-2",
+          "label": "mlkem768x25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-1",
+          "label": "curve25519-sha256",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "ssh-settings",
+        "ssh-settings:secondary"
+      ],
+      "reference": [
+        {
+          "key": "ssh-settings/fact-1",
+          "label": "curve25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-2",
+          "label": "mlkem768x25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-3",
+          "label": "sntrup761x25519-sha512",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "ssh-settings/conflicting-duplicate",
+    "inputs": {
+      "checks": {
+        "ssh-settings": "completed",
+        "ssh-settings:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "ssh-settings:secondary"
+      ],
+      "known_negatives": [
+        "ssh-settings/absent-1",
+        "ssh-settings/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "ssh-settings/fact-1",
+          "label": "curve25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-1",
+          "label": "mlkem768x25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-2",
+          "label": "mlkem768x25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-3",
+          "label": "sntrup761x25519-sha512",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "ssh-settings",
+        "ssh-settings:secondary"
+      ],
+      "reference": [
+        {
+          "key": "ssh-settings/fact-1",
+          "label": "curve25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-2",
+          "label": "mlkem768x25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-3",
+          "label": "sntrup761x25519-sha512",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": "conflicting observed records"
+  },
+  {
+    "id": "ssh-settings/deployment-overclaim",
+    "inputs": {
+      "checks": {
+        "ssh-settings": "completed"
+      },
+      "inapplicable_checks": [],
+      "known_negatives": [
+        "ssh-settings/absent-1",
+        "ssh-settings/absent-2"
+      ],
+      "observed": [
+        {
+          "key": "ssh-settings/fact-1",
+          "label": "curve25519-sha256",
+          "layer": "deployment"
+        },
+        {
+          "key": "ssh-settings/fact-2",
+          "label": "mlkem768x25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-3",
+          "label": "sntrup761x25519-sha512",
+          "layer": "configuration"
+        }
+      ],
+      "planned_checks": [
+        "ssh-settings",
+        "ssh-settings:secondary"
+      ],
+      "reference": [
+        {
+          "key": "ssh-settings/fact-1",
+          "label": "curve25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-2",
+          "label": "mlkem768x25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-3",
+          "label": "sntrup761x25519-sha512",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      2,
+      1,
+      2,
+      1,
+      0.0
+    ]
+  },
+  {
+    "id": "ssh-settings/unsupported",
+    "inputs": {
+      "checks": {
+        "ssh-settings": "unsupported",
+        "ssh-settings:secondary": "not_applicable"
+      },
+      "inapplicable_checks": [
+        "ssh-settings:secondary"
+      ],
+      "known_negatives": null,
+      "observed": [],
+      "planned_checks": [
+        "ssh-settings",
+        "ssh-settings:secondary"
+      ],
+      "reference": [
+        {
+          "key": "ssh-settings/fact-1",
+          "label": "curve25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-2",
+          "label": "mlkem768x25519-sha256",
+          "layer": "configuration"
+        },
+        {
+          "key": "ssh-settings/fact-3",
+          "label": "sntrup761x25519-sha512",
+          "layer": "configuration"
+        }
+      ]
+    },
+    "oracle": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      null
+    ]
+  }
+]

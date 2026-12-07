@@ -1,0 +1,22 @@
+# Review and revision register
+
+Five separate Codex reviewers covered academic merit, PQC, software, experimental validation and editing. The final academic check compared manuscript claims with the Windows workflow, raw fixture observations and computed results. These are AI-assisted reviews. The evidence and sources below support author review.
+
+| ID and severity | Finding | Revision and disposition |
+| --- | --- | --- |
+| A1 High | The original manuscript and experimental plan referenced v0.2, which has different stores, identifiers, data and probes. | Resolved for this revision. Source comparison documents both schemas. The pilot requires the v1.0.2 released executable hash. The archived prototype remains preserved. |
+| A2 High | Earlier runs could not quantify capture accuracy, privilege effects or human interpretation. | Scoped certificate accuracy now measured against predefined Windows fixtures and independent native inventory. Paired privilege, broad inventory accuracy and analyst outcomes remain open. |
+| A3 High | Existing migration, inventory and interoperability programs overlap the proposed research. | Reframed contribution around Windows evidence and measurement. Expanded to 35 relevant primary or scholarly references, plus the AI tool disclosure. Comparative performance and novelty claims remain outside the evidence. |
+| A4 Medium | Label errors, duplicate identities, abstentions and denominator definitions were under-specified. | Exact identities and classification are separated. Negative rates use the closed fixture set. Duplicate conflicts have explicit handling. |
+| PQ1 High | Provider presence, functional validation, hybrid key establishment and peer authentication could be conflated. | Five evidence classes, with uncertainty as an outcome. Current NIST, RFC and Microsoft citations support distinct claims. Scoped runtime/handshake results only. |
+| PQ2 Medium | Documentation and implementation used different wording for inventory coverage and CBOM. | Weighted policy coverage, bounded collection state and procedural completion are reported separately. Standardized CBOM export remains future work. |
+| SW1 High | A warning can count as a fully covered policy control despite partial certificate evidence. Maturity labels also summarize policy evidence. | The manuscript documents interpretation and reports the completeness flag independently. The released scoring policy is preserved. |
+| SW2 Medium | Unique subject metadata cannot generally substitute for certificate identity. | The fixture universe uses unique subjects in one store and checks ambiguity. Arbitrary cert matching remains open until an observable identity is available. |
+| SW3 Medium | Default reports can contain infrastructure identifiers. | Only initialized fixture identities, public DER digests, candidate outcomes and system versions are archived. Temporary reports and keys are excluded. |
+| EV1 High | Historical jobs ran different source revisions. | The validation ledger preserves exact SHAs and evidence type. Pilot verifies the exact released payload digest and records the harness commit. |
+| EV2 Medium | Original twelve synthetic tests were initially unverified. | Archive supplied later. All twelve passed on rerun. The revised 100-case synthetic suite is separate and reproducible. |
+| EV3 Medium | Existing evidence omitted controlled timing and repeatability. | Raw timing and repeated observations archived for nine scans. CPU/memory, snapshot independence and workload performance remain open. |
+| ED1 High | Author, correspondence information, disclosures and journal prerequisites need confirmation. | Biography and declarations prepared as editable drafts. Author validation, public ORCID, funding/conflicts, and venue terms remain administrative gates. |
+| ED2 High | AI assistance must be visible and cannot support claims of external peer review. | Acknowledgment names tools, affected material and review extent. Confirm final author-approved language against venue requirements. |
+| ED3 Medium | The original PDF used general IEEEtran rather than the current IEEE Access class. | Revised LaTeX and PDF use the official May 2026 IEEE Access template. The local format replaces sample publication footer metadata with draft status. |
+| QA1 Medium | Initial final-review wording could imply a demonstrated cause of first-scan timing. | Revised to describe the observed timing pattern and the measured process interval. Final reviewer confirmed the figures and scope against the raw runner outputs. |

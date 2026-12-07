@@ -1,0 +1,101 @@
+[
+  {
+    "platform": "windows-11-arm",
+    "environment": {
+      "os": "Microsoft Windows 11 Enterprise",
+      "osBuild": "26200.9974",
+      "osArchitecture": "Arm64",
+      "processArchitecture": "Arm64",
+      "powerShell": "7.6.10",
+      "runtime": ".NET 10.0.15",
+      "isAdministrator": true
+    },
+    "counts": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "tn": 12,
+      "correct_classification": 12
+    },
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0,
+    "classification_accuracy_given_match": 1.0,
+    "fixture_comparison_coverage": 1.0,
+    "bounded_certificate_inventory_complete_runs": 0,
+    "repeatable_normalized_observations": true,
+    "collector_ms_in_order": [
+      12874,
+      795,
+      766
+    ],
+    "median_collector_ms": 795
+  },
+  {
+    "platform": "windows-2022",
+    "environment": {
+      "os": "Microsoft Windows Server 2022 Datacenter",
+      "osBuild": "20348.5870",
+      "osArchitecture": "X64",
+      "processArchitecture": "X64",
+      "powerShell": "7.6.10",
+      "runtime": ".NET 10.0.15",
+      "isAdministrator": true
+    },
+    "counts": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "tn": 12,
+      "correct_classification": 12
+    },
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0,
+    "classification_accuracy_given_match": 1.0,
+    "fixture_comparison_coverage": 1.0,
+    "bounded_certificate_inventory_complete_runs": 0,
+    "repeatable_normalized_observations": true,
+    "collector_ms_in_order": [
+      8169,
+      552,
+      449
+    ],
+    "median_collector_ms": 552
+  },
+  {
+    "platform": "windows-2025",
+    "environment": {
+      "os": "Microsoft Windows Server 2025 Datacenter",
+      "osBuild": "26100.33828",
+      "osArchitecture": "X64",
+      "processArchitecture": "X64",
+      "powerShell": "7.6.10",
+      "runtime": ".NET 10.0.15",
+      "isAdministrator": true
+    },
+    "counts": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "tn": 12,
+      "correct_classification": 12
+    },
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0,
+    "classification_accuracy_given_match": 1.0,
+    "fixture_comparison_coverage": 1.0,
+    "bounded_certificate_inventory_complete_runs": 0,
+    "repeatable_normalized_observations": true,
+    "collector_ms_in_order": [
+      8160,
+      620,
+      567
+    ],
+    "median_collector_ms": 620
+  }
+]

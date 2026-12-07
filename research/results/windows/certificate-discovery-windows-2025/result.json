@@ -1,0 +1,257 @@
+{
+  "schema": 1,
+  "os": "Microsoft Windows Server 2025 Datacenter",
+  "osBuild": "26100.33828",
+  "osArchitecture": "X64",
+  "processArchitecture": "X64",
+  "powerShell": "7.6.10",
+  "runtime": ".NET 10.0.15",
+  "isAdministrator": true,
+  "collectorSha256": "93025d3c77d3514bc9391073237e69d914ccfc990e2d6e37b8288dbbd9b9c491",
+  "fixtureManifestSha256": "7ffc3743e7908596436018d6b1c259ce9a515a222d2dbd6ab417834eb31a061f",
+  "runs": [
+    {
+      "attempt": 1,
+      "startedUtc": "2026-12-07T16:44:52.1376277+00:00",
+      "collectorMs": 8160,
+      "fixtureComparisonCompleted": true,
+      "boundedCertificateInventoryComplete": false,
+      "observations": [
+        {
+          "id": "rsa-2048-a",
+          "expected": true,
+          "observed": true,
+          "publicDerSha256": "E9240167A1CAB257C60712E082C648D3D953806DF1C9203A36484DD6594025AD",
+          "keyOid": "1.2.840.113549.1.1.1",
+          "signatureOid": "1.2.840.113549.1.1.11",
+          "classificationCorrect": true
+        },
+        {
+          "id": "rsa-3072-b",
+          "expected": true,
+          "observed": true,
+          "publicDerSha256": "55B3C4D0BB392A5203E0C8CE5EE5844C740A3CA9A81D95738331849782ECC876",
+          "keyOid": "1.2.840.113549.1.1.1",
+          "signatureOid": "1.2.840.113549.1.1.11",
+          "classificationCorrect": true
+        },
+        {
+          "id": "ecc-256-a",
+          "expected": true,
+          "observed": true,
+          "publicDerSha256": "6681E7923C749AC48B66266DDF5441E5AF31EE0C514CFB8E7BC16E60891849ED",
+          "keyOid": "1.2.840.10045.2.1",
+          "signatureOid": "1.2.840.10045.4.3.2",
+          "classificationCorrect": true
+        },
+        {
+          "id": "ecc-384-b",
+          "expected": true,
+          "observed": true,
+          "publicDerSha256": "0BA3890A227789DEF5304CF619715C4AAD6B3C4C70D36D3217A25FB50444DC28",
+          "keyOid": "1.2.840.10045.2.1",
+          "signatureOid": "1.2.840.10045.4.3.2",
+          "classificationCorrect": true
+        },
+        {
+          "id": "absent-rsa-2048-a",
+          "expected": false,
+          "observed": false,
+          "publicDerSha256": null,
+          "keyOid": null,
+          "signatureOid": null,
+          "classificationCorrect": null
+        },
+        {
+          "id": "absent-rsa-3072-b",
+          "expected": false,
+          "observed": false,
+          "publicDerSha256": null,
+          "keyOid": null,
+          "signatureOid": null,
+          "classificationCorrect": null
+        },
+        {
+          "id": "absent-ecc-256-a",
+          "expected": false,
+          "observed": false,
+          "publicDerSha256": null,
+          "keyOid": null,
+          "signatureOid": null,
+          "classificationCorrect": null
+        },
+        {
+          "id": "absent-ecc-384-b",
+          "expected": false,
+          "observed": false,
+          "publicDerSha256": null,
+          "keyOid": null,
+          "signatureOid": null,
+          "classificationCorrect": null
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "startedUtc": "2026-12-07T16:45:00.8932204+00:00",
+      "collectorMs": 620,
+      "fixtureComparisonCompleted": true,
+      "boundedCertificateInventoryComplete": false,
+      "observations": [
+        {
+          "id": "rsa-2048-a",
+          "expected": true,
+          "observed": true,
+          "publicDerSha256": "E9240167A1CAB257C60712E082C648D3D953806DF1C9203A36484DD6594025AD",
+          "keyOid": "1.2.840.113549.1.1.1",
+          "signatureOid": "1.2.840.113549.1.1.11",
+          "classificationCorrect": true
+        },
+        {
+          "id": "rsa-3072-b",
+          "expected": true,
+          "observed": true,
+          "publicDerSha256": "55B3C4D0BB392A5203E0C8CE5EE5844C740A3CA9A81D95738331849782ECC876",
+          "keyOid": "1.2.840.113549.1.1.1",
+          "signatureOid": "1.2.840.113549.1.1.11",
+          "classificationCorrect": true
+        },
+        {
+          "id": "ecc-256-a",
+          "expected": true,
+          "observed": true,
+          "publicDerSha256": "6681E7923C749AC48B66266DDF5441E5AF31EE0C514CFB8E7BC16E60891849ED",
+          "keyOid": "1.2.840.10045.2.1",
+          "signatureOid": "1.2.840.10045.4.3.2",
+          "classificationCorrect": true
+        },
+        {
+          "id": "ecc-384-b",
+          "expected": true,
+          "observed": true,
+          "publicDerSha256": "0BA3890A227789DEF5304CF619715C4AAD6B3C4C70D36D3217A25FB50444DC28",
+          "keyOid": "1.2.840.10045.2.1",
+          "signatureOid": "1.2.840.10045.4.3.2",
+          "classificationCorrect": true
+        },
+        {
+          "id": "absent-rsa-2048-a",
+          "expected": false,
+          "observed": false,
+          "publicDerSha256": null,
+          "keyOid": null,
+          "signatureOid": null,
+          "classificationCorrect": null
+        },
+        {
+          "id": "absent-rsa-3072-b",
+          "expected": false,
+          "observed": false,
+          "publicDerSha256": null,
+          "keyOid": null,
+          "signatureOid": null,
+          "classificationCorrect": null
+        },
+        {
+          "id": "absent-ecc-256-a",
+          "expected": false,
+          "observed": false,
+          "publicDerSha256": null,
+          "keyOid": null,
+          "signatureOid": null,
+          "classificationCorrect": null
+        },
+        {
+          "id": "absent-ecc-384-b",
+          "expected": false,
+          "observed": false,
+          "publicDerSha256": null,
+          "keyOid": null,
+          "signatureOid": null,
+          "classificationCorrect": null
+        }
+      ]
+    },
+    {
+      "attempt": 3,
+      "startedUtc": "2026-12-07T16:45:01.8625999+00:00",
+      "collectorMs": 567,
+      "fixtureComparisonCompleted": true,
+      "boundedCertificateInventoryComplete": false,
+      "observations": [
+        {
+          "id": "rsa-2048-a",
+          "expected": true,
+          "observed": true,
+          "publicDerSha256": "E9240167A1CAB257C60712E082C648D3D953806DF1C9203A36484DD6594025AD",
+          "keyOid": "1.2.840.113549.1.1.1",
+          "signatureOid": "1.2.840.113549.1.1.11",
+          "classificationCorrect": true
+        },
+        {
+          "id": "rsa-3072-b",
+          "expected": true,
+          "observed": true,
+          "publicDerSha256": "55B3C4D0BB392A5203E0C8CE5EE5844C740A3CA9A81D95738331849782ECC876",
+          "keyOid": "1.2.840.113549.1.1.1",
+          "signatureOid": "1.2.840.113549.1.1.11",
+          "classificationCorrect": true
+        },
+        {
+          "id": "ecc-256-a",
+          "expected": true,
+          "observed": true,
+          "publicDerSha256": "6681E7923C749AC48B66266DDF5441E5AF31EE0C514CFB8E7BC16E60891849ED",
+          "keyOid": "1.2.840.10045.2.1",
+          "signatureOid": "1.2.840.10045.4.3.2",
+          "classificationCorrect": true
+        },
+        {
+          "id": "ecc-384-b",
+          "expected": true,
+          "observed": true,
+          "publicDerSha256": "0BA3890A227789DEF5304CF619715C4AAD6B3C4C70D36D3217A25FB50444DC28",
+          "keyOid": "1.2.840.10045.2.1",
+          "signatureOid": "1.2.840.10045.4.3.2",
+          "classificationCorrect": true
+        },
+        {
+          "id": "absent-rsa-2048-a",
+          "expected": false,
+          "observed": false,
+          "publicDerSha256": null,
+          "keyOid": null,
+          "signatureOid": null,
+          "classificationCorrect": null
+        },
+        {
+          "id": "absent-rsa-3072-b",
+          "expected": false,
+          "observed": false,
+          "publicDerSha256": null,
+          "keyOid": null,
+          "signatureOid": null,
+          "classificationCorrect": null
+        },
+        {
+          "id": "absent-ecc-256-a",
+          "expected": false,
+          "observed": false,
+          "publicDerSha256": null,
+          "keyOid": null,
+          "signatureOid": null,
+          "classificationCorrect": null
+        },
+        {
+          "id": "absent-ecc-384-b",
+          "expected": false,
+          "observed": false,
+          "publicDerSha256": null,
+          "keyOid": null,
+          "signatureOid": null,
+          "classificationCorrect": null
+        }
+      ]
+    }
+  ]
+}

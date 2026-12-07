@@ -1,0 +1,17 @@
+# Validation evidence ledger
+
+Records reviewed December 7, 2026. The workflow index lists 45 repository runs through the first research benchmark commit. The public runs and available logs cover tagged builds, hosted runners, legacy evaluation VMs, a Server Core container, and Windows clients. Failed and canceled experiments remain in the index. Their results are not used as verification of compatibility or discovery.
+
+| Evidence | Source revision | Interpretation |
+| --- | --- | --- |
+| [v1.0.2 tagged workflow](https://github.com/rksharma-owg/Windows-PQC-Readiness/actions/runs/47673324164) | 7ef38cea21e580a4763f7cc7934ee53244563154 | Thirty tests passed in each of four jobs. Windows Server 2022 Windows PowerShell 5.1, Windows Server 2025 Windows PowerShell 5.1 and PowerShell 7, and Ubuntu PowerShell 7. Script analysis, build and standalone smoke passed. |
+| [Server 2016 and 2019 evaluation guests](https://github.com/rksharma-owg/Windows-PQC-Readiness/actions/runs/47665377879) | cf5ce5c69a01e2a25cb11c52813af2e631671943 | Two builds and two installation modes each. Basic source and Deep standalone succeeded. Guest logs record Pester and analyzer success markers. ML-KEM runtime check not tested. |
+| [Server 2022 Core container](https://github.com/rksharma-owg/Windows-PQC-Readiness/actions/runs/47664661433) | 028d29e280242993fa46e9f2653426fb752da4e4 | Build 20348.5873 and Windows PowerShell 5.1.20348.5773. Local Deep collection and report export. This is container evidence. |
+| [Windows client verification](https://github.com/rksharma-owg/Windows-PQC-Readiness/actions/runs/47671383877) | 4bea909447c94e6c55f90ec971b2af8778ea6e7b | Windows 10 x64 build 19045.2006, Windows 11 x64 build 26300.9457 and Windows 11 Arm64 build 26200.9974. Release collector, configs, entrypoint, scripts and tests match this source; the workflow revision differs. |
+| [Arm64 functional validation](https://github.com/rksharma-owg/Windows-PQC-Readiness/actions/runs/47671383877/job/146151073457) | 4bea909447c94e6c55f90ec971b2af8778ea6e7b | On Windows 11 25H2 Arm64, native PowerShell 7.6.10 explicitly reported validated ML-KEM and ML-DSA in Basic and Deep. Windows PowerShell 5.1 left both not tested. SLH-DSA was not tested in either shell. |
+| [Controlled certificate pilot](https://github.com/rksharma-owg/Windows-PQC-Readiness/actions/runs/47870184874) | Harness 83b8ddd3e969b381a1cb91681b7ad4ce23407173, standalone asset from v1.0.2 | Real Windows comparison against a closed inventory of synthetic fixtures on three builds. Raw fixture records and denominators are in results/windows. |
+| [First research-branch project checks](https://github.com/rksharma-owg/Windows-PQC-Readiness/actions/runs/47870184889) | 83b8ddd3e969b381a1cb91681b7ad4ce23407173 | Existing four-platform project workflow passed against the harness commit. |
+
+Exact guest and shell builds are also recorded in the manuscript and experimental validation review. Older failed workflows include test or setup failures prior to the successful revisions. One canceled Windows 11 LTSC VM job provides no LTSC validation claim.
+
+The downloaded release payload and ZIP SHA-256 values both matched the release checksum file and GitHub asset metadata. On macOS Arm64 27.2.1 (build 26B131), a PowerShell 7.6.6 rerun passed all 30 project tests and script analysis. Local archive unit tests (12) and revised evaluator tests (10) passed. The revised synthetic corpus reproduced all 100 designer-specified outcomes.

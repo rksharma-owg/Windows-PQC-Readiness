@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: If this software contributes to your work, cite the specific software release you used.
+title: Windows PQC Readiness
+type: software
+authors:
+  - family-names: Sharma
+    given-names: Rajesh K.
+repository-code: https://github.com/rksharma-owg/Windows-PQC-Readiness
+url: https://github.com/rksharma-owg/Windows-PQC-Readiness/releases/tag/v1.0.2
+version: 1.0.2
+date-released: 2026-12-06
+license: MIT
+keywords:
+  - post-quantum cryptography
+  - cryptographic inventory
+  - Windows
+  - PowerShell
