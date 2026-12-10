@@ -6,10 +6,25 @@ A read-only PowerShell assessment for security teams, Windows administrators, ar
 
 ## Quick start
 
-Download the standalone script and checksum from [Releases](https://github.com/rksharma-owg/Windows-PQC-Readiness/releases). Verify the checksum, review the script and run it under your organization's approved PowerShell policy.
+Download `Test-PQCReadiness.ps1` and `SHA256SUMS.txt` from the same [release](https://github.com/rksharma-owg/Windows-PQC-Readiness/releases). In the download folder, verify the script against the published checksum:
 
 ```powershell
-Get-FileHash -LiteralPath .\Test-PQCReadiness.ps1 -Algorithm SHA256
+$entry = @(Get-Content -LiteralPath .\SHA256SUMS.txt -ErrorAction Stop |
+    Select-String -Pattern '^[0-9a-f]{64}  Test-PQCReadiness\.ps1$')
+if ($entry.Count -ne 1) {
+    throw 'Expected exactly one valid checksum for Test-PQCReadiness.ps1.'
+}
+$expectedHash = $entry[0].Line.Substring(0, 64)
+$actualHash = (Get-FileHash -LiteralPath .\Test-PQCReadiness.ps1 -Algorithm SHA256 -ErrorAction Stop).Hash
+if ($actualHash -ne $expectedHash) {
+    throw 'SHA-256 mismatch for Test-PQCReadiness.ps1.'
+}
+'SHA-256 verified for Test-PQCReadiness.ps1.'
+```
+
+Once PowerShell confirms the checksum, review the script and run it under your organization's approved PowerShell policy.
+
+```powershell
 .\Test-PQCReadiness.ps1
 .\Test-PQCReadiness.ps1 -ScanMode Deep -ReportFormat All -OutputPath .\Reports
 .\Test-PQCReadiness.ps1 -ComputerName SERVER01
